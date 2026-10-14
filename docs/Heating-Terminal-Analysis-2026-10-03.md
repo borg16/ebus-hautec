@@ -32,8 +32,8 @@ Ein-Kreis-Regelung ist prinzipiell denkbar, benötigt aber einen Ersatz für die
 entfallenden Steuerfunktionen; eine passende reine Parametrierung ist nicht belegt.
 
 Für alle fünf gesuchten Klemmenfunktionen existieren eBUS-Kandidaten. Die neuen
-Vergleiche stärken besonders `Status1a.Flag5` als Mischer-Auf-Meldung und
-`Status0a.Running` als Heizkreispumpenmeldung. Kein Bit ist bisher durch eine
+Vergleiche stärken besonders `OperatingStatus_1101.Flag5` als Mischer-Auf-Meldung und
+`OperatingStatus_1100.heatingCircuitPumpEnable` als Heizkreispumpenmeldung. Kein Bit ist bisher durch eine
 synchrone elektrische Messung als physischer Klemmenzustand bestätigt.
 
 ## Elektrische Funktionsketten
@@ -182,15 +182,15 @@ Bei `10 FE 10 0A` wird das Nutzdatenbyte ab dem Selektor nullbasiert gezählt:
 
 | Gesuchte Klemme | Kandidat | Beleg und Grenze |
 |---|---|---|
-| **WEZ 1–2 / 26** | `Status0a.Bit2`: `11 00`, p4 & `04` | Sehr starke Korrelation mit FA1-Stufe 100 %. Plausibel als zweite Stufenfreigabe vor KT15; nicht als K3- oder Strommessung bestätigt. |
-| **Verdichter 1 / 24** | `Status0a.Bit1`: `11 00`, p4 & `02` | Folgt fast immer FA1-Stufe > 0. In `cooltest` fünf Stichproben schon gesetzt bei FA1 = 0 %. Kandidat für erste Stufenfreigabe, kein Laufnachweis des Abluftverdichters hinter K4/K7. |
-| **Mischer HK2+ / 15** | `Status1a.Flag5`: `11 01`, p4 & `20`; dazu direkt `P01_21_HK2` | Eng abgetastete neuere Logs stützen Auf-Meldung. Bit 6 desselben Bytes ist bereits als FB2-Zu-Symbol bestätigt. Physische Klemmen müssen noch verglichen werden. |
-| **WW ein / Ladep. / 13** | `Status0a.BWR_Ventil`: `11 00`, p5 & `01`; zusätzlich `Status1a.BWR_Aktiv`: `11 01`, p5 & `01` | Wechseln im Zusammenhang mit Warmwasser und bleiben nach Sollwertrücknahme noch gesetzt. Kandidaten für Ladestellglied-/Nachlaufstatus. Ob sie 13, 11 oder einen gemeinsamen internen Zustand abbilden, ist offen. |
-| **Heizkreispumpe 1 / 6** | **`Status0a.Running`: `11 00`, p4 & `80`**; zusätzlich `P01_20_HK1` prüfen | Der beobachtete lange Nachlauf passt zu 07-03 = 15 min. Die Bedeutung des direkt lesbaren Ein/Aus-Parameters 01-20 ist noch nicht belegt. |
+| **WEZ 1–2 / 26** | `OperatingStatus_1100.stage2Enable`: `11 00`, p4 & `04` | Sehr starke Korrelation mit FA1-Stufe 100 %. Plausibel als zweite Stufenfreigabe vor KT15; nicht als K3- oder Strommessung bestätigt. |
+| **Verdichter 1 / 24** | `OperatingStatus_1100.systemStage1Enable`: `11 00`, p4 & `02` | Folgt fast immer FA1-Stufe > 0. In `cooltest` fünf Stichproben schon gesetzt bei FA1 = 0 %. Kandidat für erste Stufenfreigabe, kein Laufnachweis des Abluftverdichters hinter K4/K7. |
+| **Mischer HK2+ / 15** | `OperatingStatus_1101.Flag5`: `11 01`, p4 & `20`; dazu direkt `P01_21_HK2` | Eng abgetastete neuere Logs stützen Auf-Meldung. Bit 6 desselben Bytes ist bereits als FB2-Zu-Symbol bestätigt. Physische Klemmen müssen noch verglichen werden. |
+| **WW ein / Ladep. / 13** | `OperatingStatus_1100.dhwLoadingStatus`: `11 00`, p5 & `01`; zusätzlich `OperatingStatus_1101.dhwLoadingStatus`: `11 01`, p5 & `01` | Wechseln im Zusammenhang mit Warmwasser und bleiben nach Sollwertrücknahme noch gesetzt. Kandidaten für Ladestellglied-/Nachlaufstatus. Ob sie 13, 11 oder einen gemeinsamen internen Zustand abbilden, ist offen. |
+| **Heizkreispumpe 1 / 6** | **`OperatingStatus_1100.heatingCircuitPumpEnable`: `11 00`, p4 & `80`**; zusätzlich `P01_20_HK1` prüfen | Der beobachtete lange Nachlauf passt zu 07-03 = 15 min. Die Bedeutung des direkt lesbaren Ein/Aus-Parameters 01-20 ist noch nicht belegt. |
 
 ### Stufenbits über elf Mitschnitte
 
-Frische Auswertung mit gültiger Master-CRC; jeder `Status0a`-Wert wird mit der
+Frische Auswertung mit gültiger Master-CRC; jeder `OperatingStatus_1100`-Wert wird mit der
 unmittelbar folgenden FA1-Rückmeldung `03 → 10 / 05 03` verglichen, höchstens
 10 s Abstand. Es sind **1257 Paare**:
 
@@ -209,16 +209,16 @@ am 27.09.2026:
 
 | Erste beobachtete Log-Zeit | Zustand |
 |---|---|
-| 07:02:51.457, Zeile 19151 | Status0a = `88 02`: Stufenbits weg, Bit 3 und Bit 7 noch an |
+| 07:02:51.457, Zeile 19151 | OperatingStatus_1100 = `88 02`: Stufenbits weg, Bit 3 und Bit 7 noch an |
 | 07:02:53.437, Zeile 19153 | FA1-Stufe 0 %, `uwp` noch an |
 | 07:03:49.469, Zeile 19199 | FA1-`uwp` aus |
-| 07:04:11.333, Zeile 19217 | Status0a = `80 00`: Bit 3 aus, Bit 7 weiter an |
+| 07:04:11.333, Zeile 19217 | OperatingStatus_1100 = `80 00`: Bit 3 aus, Bit 7 weiter an |
 | 07:16:11.451, Zeile 19829 | Letzte noch gesetzte Bit-7-Stichprobe vor dem folgenden Löschen |
-| 07:17:31.343, Zeile 19897 | Status0a = `00 00`: auch Bit 7 aus |
+| 07:17:31.343, Zeile 19897 | OperatingStatus_1100 = `00 00`: auch Bit 7 aus |
 
 Rund 15 Minuten nach der ersten beobachteten Stufenrücknahme ist auch Bit 7
 gelöscht. Dieses Muster passt wesentlich besser zur Heizkreispumpe mit langem
-Nachlauf als das ungefähr eine Minute nachlaufende FA1-`uwp`/Status0a.Bit3.
+Nachlauf als das ungefähr eine Minute nachlaufende FA1-`uwp`/OperatingStatus_1100.sourcePumpEnable.
 Bit 3 bleibt als Quellen-/Wärmepumpen-Pumpenfreigabe interessant; eine bestimmte
 Klemme ist damit noch nicht identifiziert.
 
@@ -261,7 +261,7 @@ Im Broadcast `08 01` kommt in den hier betrachteten Logs als Statusbyte nur
 liefern darin keine unabhängige wechselnde Ladepumpenanzeige; ihre Namen
 beweisen keine TEM-Klemmenzuordnung. `08 02` enthält hauptsächlich Sollwerte
 und Anforderung. Die früheren Bitdeutungen seiner Temperaturbytes sind korrigiert.
-Auch `Status2b`/`10 02` enthält offenbar numerische Werte; seine alten
+Auch `ControllerData_1002`/`10 02` enthält offenbar numerische Werte; seine alten
 Warmwasser-Bitnamen sind keine belastbare Alternative.
 
 Die Adressen `03`/`13`, die Menükontexte WE1/WE2, die beiden Stufen innerhalb

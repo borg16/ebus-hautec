@@ -159,13 +159,13 @@ Für die weiteren [Parametervergleiche](Cooling-Parameter-Testplan.md) bleibt
 
 ## Bestätigung bisheriger Dekodierungen
 
-- **00-07 und Status0b.tf_hp:** 24 zeitnahe Paare, höchstens 0,770 s auseinander.
+- **00-07 und TemperatureValues_1000.heatPumpFlowTemperature:** 24 zeitnahe Paare, höchstens 0,770 s auseinander.
   18 Paare exakt gleich, die übrigen höchstens 0,1 K verschieden. Die Zuordnung
   des Feldes zu TWV ist damit direkt gestützt. Kein Feldname oder Datentyp geändert.
-- **00-02 HK2 und Status1b.tr:** 24 Paare exakt gleich, höchstens 0,430 s Abstand.
+- **00-02 HK2 und TemperatureValues_1001.tr:** 24 Paare exakt gleich, höchstens 0,430 s Abstand.
 - **00-08 und Rücklauf 08 01:** 64 Paare mit höchstens 2,358 s Abstand;
   größte absolute Differenz rund 0,102 K (einschließlich D2B-Auflösung).
-- **Status0a.Bit2:** Alle 24 Stichproben passen zur folgenden FA1-Stufe
+- **OperatingStatus_1100.stage2Enable:** Alle 24 Stichproben passen zur folgenden FA1-Stufe
   (gesetzt bei 100 %). Die in cool6 dokumentierte Ausnahme an einer Flanke
   bleibt bestehen; daraus folgt keine universelle Zeitregel.
 - In allen 97 Anforderungstelegrammen gilt weiterhin

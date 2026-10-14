@@ -135,7 +135,7 @@ Impuls einen tatsächlichen Lauf auslösen, obwohl kein HK2-Heizbedarf besteht.
 Damit erhält der im Screenshot beschriebene Leistungssprung eine konkrete
 Erklärung. Die steigende Außentemperatur ist dafür nicht erforderlich.
 
-Der 80-s-Broadcast `Status1a` erfasst diesen gesamten Auf-/Zu-Zyklus nicht.
+Der 80-s-Broadcast `OperatingStatus_1101` erfasst diesen gesamten Auf-/Zu-Zyklus nicht.
 FA1 meldet davor und danach 100 %, auch der WEZ-Kandidat bleibt gesetzt.
 Das ist ein anschaulicher Gegenbeleg zu „FA1 100 % bedeutet Sole-WP läuft“.
 
@@ -218,15 +218,15 @@ nächste passende FA-Meldung innerhalb von 10 s.
 
 | Feld | Ergebnis in test1 | Folgerung |
 |---|---|---|
-| `Status0a.Bit1`, `11 00 A & 02` | 207/207 Vergleiche mit FA1-Stufe > 0 stimmen | Stärkt erste Stufenfreigabe / TEM-24-Kandidat; kein gemessener K1-Kontakt |
-| `Status0a.Bit2`, `11 00 A & 04` | 207/207 mit FA1-Stufe 100 stimmen | Stärkt WEZ-/TEM-26-Kandidat; keine direkte Sole-Laufmeldung |
-| `Status0a.Bit3`, `11 00 A & 08` / FA1 `uwp` | Alle 207 Broadcasts und 2073 FA1-Stichproben gesetzt, auch in der Stufe-0-Pause | Keine neue Unterscheidung des tatsächlichen M17-Betriebs |
-| `Status0a.Running`, `11 00 A & 80` | Stets gesetzt | Mit weiter aktivem HK1 vereinbar; keine neue Klemmenvalidierung |
+| `OperatingStatus_1100.systemStage1Enable`, `11 00 A & 02` | 207/207 Vergleiche mit FA1-Stufe > 0 stimmen | Stärkt erste Stufenfreigabe / TEM-24-Kandidat; kein gemessener K1-Kontakt |
+| `OperatingStatus_1100.stage2Enable`, `11 00 A & 04` | 207/207 mit FA1-Stufe 100 stimmen | Stärkt WEZ-/TEM-26-Kandidat; keine direkte Sole-Laufmeldung |
+| `OperatingStatus_1100.sourcePumpEnable`, `11 00 A & 08` / FA1 `uwp` | Alle 207 Broadcasts und 2073 FA1-Stichproben gesetzt, auch in der Stufe-0-Pause | Keine neue Unterscheidung des tatsächlichen M17-Betriebs |
+| `OperatingStatus_1100.heatingCircuitPumpEnable`, `11 00 A & 80` | Stets gesetzt | Mit weiter aktivem HK1 vereinbar; keine neue Klemmenvalidierung |
 | DHW `11 00/11 01 B & 01` | Fällt rund 3 min nach Anforderungsende ab | Nachlaufdeutung gestützt; K11 versus M5 weiter offen |
-| `Status1a.Flag5/Mixer_Close`, `11 01 A & 20/40` | 178/191 nächste direkte Stichproben innerhalb von 10 s stimmen; 13 Abweichungen bei kurzen Impulsen | Richtungsdeutung plausibel, aber keine genaue Flanken-/Laufzeiterfassung |
-| **`Status0a.Bit10`, `11 00 B & 04`** | **207/207** mit FA2-Stufe 100 stimmen, maximal 7,844 s Abstand | Neuer starker Kandidat für **FA2-Stufenstatus**, physischer Aktor offen |
-| `Status1a.Bit2`, `11 01 B & 04` | 205/207 mit nächster FA2-Meldung; zwei Übergänge passen zur vorherigen | Wahrscheinlich parallele FA2-Statusdarstellung |
-| `Status1a.Flag7`, `11 01 A & 80` | Aktiv ab HK2-Heizphase bis zum Ende des 15-min-Nachlaufs | Kandidat für logische HK2-Pumpe/-Aktivität; TEM 8 ist physisch unbeschaltet |
+| `OperatingStatus_1101.Flag5/Mixer_Close`, `11 01 A & 20/40` | 178/191 nächste direkte Stichproben innerhalb von 10 s stimmen; 13 Abweichungen bei kurzen Impulsen | Richtungsdeutung plausibel, aber keine genaue Flanken-/Laufzeiterfassung |
+| **`OperatingStatus_1100.fa2StageActive`, `11 00 B & 04`** | **207/207** mit FA2-Stufe 100 stimmen, maximal 7,844 s Abstand | Neuer starker Kandidat für **FA2-Stufenstatus**, physischer Aktor offen |
+| `OperatingStatus_1101.fa2StageActive`, `11 01 B & 04` | 205/207 mit nächster FA2-Meldung; zwei Übergänge passen zur vorherigen | Wahrscheinlich parallele FA2-Statusdarstellung |
+| `OperatingStatus_1101.Flag7`, `11 01 A & 80` | Aktiv ab HK2-Heizphase bis zum Ende des 15-min-Nachlaufs | Kandidat für logische HK2-Pumpe/-Aktivität; TEM 8 ist physisch unbeschaltet |
 
 Von den 191 Mischerpaaren sind 165 ruhende 0/0, elf Zu/−100 und zwei
 Auf/+100. Acht zeigen Auf-Bit bei direktem 0, fünf kein Richtungsbit bei

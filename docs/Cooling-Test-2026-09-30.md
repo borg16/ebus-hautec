@@ -9,7 +9,7 @@ Anlagenparameter wurden verändert.
 **Folgeversuch cool4, 23:28–23:54:** Die [neue Auswertung](Cooling-Test-2026-09-30-cool4.md)
 belegt gültige direkte WE1-Abfragen und eine während der Kurzzyklen konstante
 HK2-Isttemperatur von 22,0 °C. HK2 liefert weiter positive Stellimpulse, während
-die gemeinsame Anforderung zurückgeht. `Status1b.tr` stimmt mit `00-02 HK2`
+die gemeinsame Anforderung zurückgeht. `TemperatureValues_1001.tr` stimmt mit `00-02 HK2`
 überein. Das bewusste Versuchsende gegen 23:51 durch Kühlgrenzabstand 4→10
 ist getrennt von den fünf vorherigen Kurzzyklen eingeordnet.
 
@@ -143,9 +143,9 @@ im reinen Kühlbetrieb der vorgesehenen Nachrüstschaltung entspricht, bleibt
 offen; der vorhandene K4-Kontakt kann K11 zusätzlich beeinflussen.
 „Warmwasser aus = zwingend falsche Pumpe“ ist weiterhin nicht bewiesen.
 
-### Fühlerhypothese R3 und nahezu gleiche Felder tf_hp/tf_hc
+### Fühlerhypothese R3 und nahezu gleiche Felder heatPumpFlowTemperature/floorHeatingFlowTemperature
 
-Der Betreiber vermutet den als `tf_hp` übertragenen Messwert in der Nähe
+Der Betreiber vermutet den als `heatPumpFlowTemperature` übertragenen Messwert in der Nähe
 der handschriftlichen Markierung **R3** in
 [hydraulik.png](../input/hydraulik.png). Der visuell geprüfte Plan zeigt R3
 am oberen Anschluss des Abluft-Wärmetauschers der HWAL, vor dem mit „HzV“
@@ -156,8 +156,8 @@ Die [lokale Fühlerliste](../input/soll_und_istwerte.md) ordnet jedoch
 **TWV (00-07), TEV (00-07 im anderen Kontext) und THV1 (00-02 HK1)** demselben
 Steckplatz **47** zu. THV2 (00-02 HK2) liegt dagegen auf 43,
 TWR/TKx auf 48. Damit ist eine gemeinsame Eingangsquelle für die als
-`tf_hp` und `tf_hc` bezeichneten Werte gut gestützt. Eine unabhängige
-Messung des Fußbodenheizungs-Vorlaufs folgt aus dem Namen `tf_hc` nicht.
+`heatPumpFlowTemperature` und `floorHeatingFlowTemperature` bezeichneten Werte gut gestützt. Eine unabhängige
+Messung des Fußbodenheizungs-Vorlaufs folgt aus dem Namen `floorHeatingFlowTemperature` nicht.
 
 Verglichen wurden das erste und dritte Temperaturwort innerhalb desselben
 CRC-geprüften Broadcasts `10 FE 10 0A / 10 00`, nicht zeitlich versetzte
@@ -181,15 +181,15 @@ Die Werte sind also nahezu gleich, aber keine bitidentischen Duplikate.
 **Bedeutung für die Kühlanalyse:** Wenn der gemeinsame Fühler bei R3 sitzt,
 erfasst er während Warmwasser den warmen Abluft-Wärmepumpen-/Ladekreis.
 Mit dem beobachteten M5/M4.2-Betrieb kann dann der Fußbodenheizkreis gekühlt
-werden, während `tf_hp` und `tf_hc` steigen. Im M4.1-Betrieb liegt dieser
+werden, während `heatPumpFlowTemperature` und `floorHeatingFlowTemperature` steigen. Im M4.1-Betrieb liegt dieser
 Bereich dagegen laut Plan im durchströmten Heizungsweg. Das erklärt die
 unterschiedliche thermische Aussage der gleichen Felder, ohne einen
 Sensorwechsel durch die Software vorauszusetzen. Es bleibt eine durch
 Plan, Fühlerliste und Verlauf gestützte Positionshypothese.
 
-Im Parallelbetrieb dürfen `tf_hp` und `tr_hp` damit nicht ungeprüft zur
+Im Parallelbetrieb dürfen `heatPumpFlowTemperature` und `heatPumpReturnTemperature` damit nicht ungeprüft zur
 Temperaturspreizung desselben Kühl-Wärmetauschers kombiniert werden.
-Ebenso ist `tf_hc` kein unabhängiger Beleg für die Temperatur am
+Ebenso ist `floorHeatingFlowTemperature` kein unabhängiger Beleg für die Temperatur am
 Fußbodenheizungsverteiler. Ob die Reglerfirmware den warmen Messwert dennoch
 für Freigaben oder Begrenzungen verwendet, folgt nicht aus seiner fehlenden
 Eignung als direkte Kühlvorlaufmessung.

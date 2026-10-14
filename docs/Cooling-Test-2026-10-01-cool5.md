@@ -1,4 +1,4 @@
-# Kühlversuch cool5 und Bedeutung von Status0a.Bit2
+# Kühlversuch cool5 und Bedeutung von OperatingStatus_1100.stage2Enable
 
 Quelle: `ebusd.cool5.log`, 01.10.2026, 00:09:24.020–00:32:15.627.
 Vergleich mit `cool4`, `cool3`, `cooltest` und `cool`. Zeiten sind Log-Zeiten
@@ -6,7 +6,7 @@ Vergleich mit `cool4`, `cool3`, `cooltest` und `cool`. Zeiten sind Log-Zeiten
 
 ## Ergebnis
 
-**Status0a.Bit2 ist sehr wahrscheinlich ein Status der zweiten Leistungsstufe
+**OperatingStatus_1100.stage2Enable ist sehr wahrscheinlich ein Status der zweiten Leistungsstufe
 bzw. ihrer Freigabe.** In sämtlichen 376 Status-Stichproben der fünf
 Kühlmitschnitte gilt: Bit 2 ist genau dann gesetzt, wenn die unmittelbar
 folgende FA1-Rückmeldung 100 % meldet. Bei 0 oder 50 % ist es gelöscht.
@@ -21,7 +21,7 @@ realen Verdichterlauf noch unmittelbar den elektrischen Zustand von TEM 26.
 
 ## Welches Bit wird betrachtet?
 
-Das lokale Modell `Status0a` dekodiert den Broadcast `10 FE 10 0A` mit
+Das lokale Modell `OperatingStatus_1100` dekodiert den Broadcast `10 FE 10 0A` mit
 Selektor **11 00**. Nach dem Selektor folgen zwei Temperaturbytes und dann
 das erste Statusbyte. Dessen Maske **0x04** ist `Bit2`:
 
@@ -73,7 +73,7 @@ laufenden Verdichtern.
 
 ## Warum das Muster in Grafana täuschen kann
 
-`Status0a` kommt ungefähr alle **80 Sekunden**, FA1-Rückmeldungen etwa alle
+`OperatingStatus_1100` kommt ungefähr alle **80 Sekunden**, FA1-Rückmeldungen etwa alle
 acht Sekunden. In `cool5` dauern die fünf 100-%-Phasen jeweils nur etwa
 **40 Sekunden**. Drei davon werden deshalb von keiner gesetzten Bit-Stichprobe
 erfasst; nur die dritte und fünfte Phase enthalten einen beobachteten Wert 1.
@@ -89,7 +89,7 @@ FA1-Rückmeldung; sie bleibt ihrerseits eine Busmeldung.
 
 Im früheren Versuch `cool3` zeigt das nachgereichte Stromdiagramm während
 Warmwasser eine mit dem Soleverdichter vereinbare Pause etwa 15:21–15:33.
-In allen **neun** Status0a-Stichproben in diesem Fenster ist Bit 2 weiterhin
+In allen **neun** OperatingStatus_1100-Stichproben in diesem Fenster ist Bit 2 weiterhin
 1; FA1 meldet ebenfalls weiter 100 %. Die Einordnung des Stromsprungs wird
 durch den damaligen Rücklaufanstieg gestützt, ist aber keine Schützmessung.
 
@@ -119,7 +119,7 @@ Die gemeinsame Anforderung steigt vor den Zuschaltungen an und fällt vor
 allen Rückschaltungen erneut auf normiert 10/20 %. Direkte 01-09-WE1-Abfragen
 stützen den Verlauf. HK2 meldet weiterhin positive Stellimpulse und keinen
 negativen Befehl. Sein Istwert liegt bei 21,8–21,9 °C. Die zeitnahen
-Vergleiche mit `Status1b.tr` stimmen in allen 14 Paaren exakt überein
+Vergleiche mit `TemperatureValues_1001.tr` stimmen in allen 14 Paaren exakt überein
 (maximal 6,738 s Abstand). Drei frühere Broadcasts liegen vor Beginn der
 direkten Abfragen und werden nicht als zeitnahe Bestätigung gezählt.
 

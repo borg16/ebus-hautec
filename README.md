@@ -89,9 +89,9 @@ beobachteten Zusatzkontext. Benötigt `ebusctl` und ebusd mit `--enablehex`;
 der Expert-Zugang wird einmal freigeschaltet.
 Weitere Optionen und Details stehen in [scripts/README.md](scripts/README.md).
 
-The eight TEM broadcasts retain `Status0a` through `Status3b` for existing MQTT
-consumers. Their planned English names remain in the model comments until a
-coordinated migration. See the [broadcast naming table](docs/Broadcast-Messages.md).
+The eight TEM broadcasts use descriptive English model names and normalized
+property names. MQTT topics and several field names changed; update existing
+consumers using the [broadcast migration guide](docs/Broadcast-Rename-Migration.md).
 
 The [eBUS standard coverage audit](docs/eBUS-Standard-Coverage.md) records
 missing standard services, incomplete fields, and observed TEM deviations.

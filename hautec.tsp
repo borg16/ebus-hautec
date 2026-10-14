@@ -277,7 +277,7 @@ model BetriebsdatenAutomat {
   valve1: BI4;
   valve2: BI5;
   /** Standard pump-status bit. For FA1 (03 -> 10), correlates with
-   * Broadcast.Status0a.Bit3 (1250/1257 next-message pairs on 2026-10-03).
+   * Broadcast.OperatingStatus_1100.sourcePumpEnable (1250/1257 next-message pairs on 2026-10-03).
    * Candidate for source/heat-pump pump enable, possibly TEM 3; physical
    * output unverified. Not the long-run-on heating pump candidate Running.
    * M17 additionally requires closed K1 contact 31-34, behind K4/K7 interlocks.

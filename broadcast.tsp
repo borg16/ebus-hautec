@@ -39,7 +39,7 @@ model w {
 model DateTimeBroadcast {
 /** Outside temperature */
 @unit("°C")
-ta: D2B,
+outsideTemperature: D2B,
 /** BCD seconds, minutes, hours (seconds first on the wire). */
 time: BTI,
 /** BCD day, month, weekday (Monday=01), year. */
@@ -118,27 +118,28 @@ model ToFAxSub {
 @id(0x8, 1)
 model OperationalData {
 @unit("°C")
-tr_hp: D2B,
+heatPumpReturnTemperature: D2B,
 @unit("°C")
-tb: D2B,
+domesticHotWaterTemperature: D2B,
 Emissionstest: UCH,
 /** Always false on observed captures. */
 BWR_Aktiv: BI0,
 PumpenFreigabeSperre: BI1,
 /** Standard label. Always false on observed captures. */
 Kessel1InBetrieb: BI2,
-/** Standard label. Indicates if system is active. */
-Kessel2InBetrieb: BI3,
+/** Canonical stage 1 enable field; same logical status candidate as
+ * OperatingStatus_1100.systemStage1Enable. Not a measured compressor state. */
+systemStage1Enable: BI3,
 /** Standard label; Always false on observed captures.
- * Use Status0a.BWR_Ventil / Status1a.BWR_Aktiv as DHW output candidates. */
+ * Use OperatingStatus_1100.dhwLoadingStatus / OperatingStatus_1101.dhwLoadingStatus as DHW output candidates. */
 Ladepumpe: BI4,
 /** Standard label; Always false on observed captures. */
 BW_Ladung: BI5,
 /** Standard label; Always false on observed captures. */
 TBF_Connect: BI6,
-/** Same as tr_hp. */
+/** Same as heatPumpReturnTemperature. */
 @unit("°C")
-tr_hp2: D2B,
+heatPumpReturnTemperature2: D2B,
 }
 
 /** Control commands from the master controller to other controllers (eBUS service 08 02). */
@@ -153,7 +154,7 @@ model ControlCommands {
   /** Boiler target temperature (TK_target). */
   @unit("°C")
   boilerTargetTemperature: D2B,
-  /** Domestic hot water target temperature (TB_target). */
+  /** Domestic hot water target temperature. */
   @unit("°C")
   hotWaterTargetTemperature: D2B,
   /** Expected performance demand (L_exp): -100 = no deficiency; 0 = no target; 100 = maximum. */
@@ -165,23 +166,22 @@ model ControlCommands {
   errorCode: UCH,
 }
 
-// TEM-specific service 10 0A. Keep Status0a..Status3b for existing MQTT consumers.
-// Planned names in the comments include the two hexadecimal selector bytes,
-// not heating-circuit numbers. See docs/Broadcast-Messages.md for the deferred migration.
+// TEM-specific service 10 0A. Model names include the two selector bytes,
+// not heating-circuit numbers. See docs/Broadcast-Messages.md for the migration map.
 // Terminal hypotheses below: docs/Heating-Terminal-Analysis-2026-10-03.md.
 // For selectors 11 00/11 01, payload indices include the two selector bytes:
 // p2..3 = outside temperature, p4 = status A, p5 = status B; bit numbers are zero-based.
 // These broadcasts normally arrive every 80 s, so short pulses can be missed.
 // Operator verified: switched TEM outputs 7/8 unused; only N on block 8 is used.
-// Existing field names remain stable; none of these hypotheses adds a write command.
+// Renamed fields are listed in docs/Broadcast-Messages.md; no write command is added.
 // Additional heating experiment: docs/Heating-Test-2026-10-03-test1.md.
 // Log timestamps and controller time differ by about 9 min 12 s in test1.
-/** Operating status and outside temperature; TEM selector 11 00. Flag meanings are only partly established. Planned name: OperatingStatus_1100 (deferred until coordinated migration). */
+/** Operating status and outside temperature; TEM selector 11 00. Flag meanings are only partly established. */
 @passive 
 @zz(BROADCAST)
 @id(0x10, 0xa, 0x11, 0)
-model Status0a {
-ta: Temp,
+model OperatingStatus_1100 {
+outsideTemperature: Temp,
 /** Always false on observed captures. */
 Bit0: BI0,
 /** Candidate: first-stage enable, possibly TEM 24 ("Verdichter 1").
@@ -190,9 +190,9 @@ Bit0: BI0,
  * set while FA1 reports 0%. Not a measured K1 contact or compressor current.
  * M17 relevance: TEM 24 reaches K1 through K4/K7; this bit cannot establish
  * that K1 is energized, especially when the cooling interlock inhibits K1. */
-// Same as OperationalData.Kessel2InBetrieb
+// Same logical status candidate as OperationalData.systemStage1Enable
 // test1: 207/207 next-FA1 pairs agree; still no physical contact measurement.
-Bit1: BI1,
+systemStage1Enable: BI1,
 /** Candidate: second-stage enable, possibly TEM 26 ("WEZ 1-2", contact 25-26).
  * Matches next FA1 05 03 SettingLevel == 100 in 1255/1257 pairs across eleven
  * logs; one timing mismatch each in ebusd.log and cool6. Earlier five-log
@@ -204,7 +204,7 @@ Bit1: BI1,
  * measurement, not a direct M17 status, and not proof of physical TEM 26 state. */
 // test1: 207/207 next-FA1 pairs agree. Remains set before, during and after
 // the inferred 12:09-12:19 sole-WP run; cannot by itself report that run.
-Bit2: BI2,
+stage2Enable: BI2,
 /** Candidate: source/heat-pump pump enable, possibly TEM 3 (source pump/fan).
  * Matches next FA1 05 03 uwp in 1250/1257 pairs. The approximately one-minute
  * run-on differs from Running's approximately 15-minute heating-pump run-on.
@@ -215,7 +215,7 @@ Bit2: BI2,
  * derived M17 state for software control. M3 is instead switched by K3. */
 // test1: this bit and all 2073 FA1 uwp samples stay set, including the
 // 12:33-12:45 FA1 level-0 pause. This capture cannot identify M17 current.
-Bit3: BI3,
+sourcePumpEnable: BI3,
 /** Always false on observed captures. */
 Bit4: BI4,
 /** Always false on observed captures. */
@@ -228,55 +228,55 @@ Bit6: BI6,
  * 07-03 = 15 min. Per schematic, TEM 6 feeds M4.1/M4.2 through K11 selection.
  * Does not distinguish those pumps, prove flow, or describe M17. Compare
  * P01_20_HK1 and physical TEM 6; terminal assignment remains unmeasured. */
-Running: BI7,
+heatingCircuitPumpEnable: BI7,
 /** Candidate: DHW loading actuator/run-on status, possibly TEM 13 (M5).
- * Also compare Status1a.BWR_Aktiv. In cool3, first cleared samples follow DHW
+ * Also compare OperatingStatus_1101.dhwLoadingStatus. In cool3, first cleared samples follow DHW
  * target reduction by about 3 min, consistent with configured run-on and
  * 80 s sampling. TEM 13 (M5) versus TEM 11 (K11 selection) remains unresolved;
  * neither actual pump current nor a safe K11/M17 state follows from this bit. */
-BWR_Ventil: BI0,
+dhwLoadingStatus: BI0,
 /** Legacy name; not established as a second DHW valve or another terminal. */
-BWR_Ventil2: BI1,
+dhwLoadingStatus2: BI1,
 /** New candidate: FA2 stage-active indication, NOT the physical sole-WP.
  * test1: B & 0x04 agrees with next FA2 05 03 SettingLevel == 100 in 207/207
  * pairs within 10 s (maximum separation 7.844 s). FA2 rises at 12:04 and
  * 13:33, whereas inferred sole-WP starts are about 12:09 and 14:20.
  * Physical actuator assignment remains open; not an M17 indication. */
-Bit10: BI2,
+fa2StageActive: BI2,
 Bit11: BI3,
 Bit12: BI4,
 Bit13: BI5,
 Bit14: BI6,
 }
 
-/** Temperature values; TEM selector 10 00. Individual sensor assignments remain provisional. Planned name: TemperatureValues_1000 (deferred until coordinated migration). */
+/** Temperature values; TEM selector 10 00. Individual sensor assignments remain provisional. */
 @passive 
 @zz(BROADCAST)
 @id(0x10, 0xa, 0x10, 0)
-model Status0b {
+model TemperatureValues_1000 {
 /** Legacy name: TWV, supported by direct 00-07 WP reads in cool8:
  * all 24 nearest-time pairs agree within 0.1 K (max separation 0.770 s).
  * The local sensor list assigns TWV and THV1 to input 47;
  * this is not a proven cooling-flow temperature during DHW.
- * Nearly equal to tf_hc, but the two transmitted words can differ. */
-@unit("°C") tf_hp: Temp,
+ * Nearly equal to floorHeatingFlowTemperature, but the two transmitted words can differ. */
+@unit("°C") heatPumpFlowTemperature: Temp,
 /** Heat pump return temperature */
-@unit("°C") tr_hp: Temp,
+@unit("°C") heatPumpReturnTemperature: Temp,
 /** Legacy name: THV1 candidate, sharing input 47 with TWV in the local
  * sensor list. Not an independent measured floor-heating flow by name alone.
  * Keep the separate wire value; differences up to 0.3 K occur in the logs. */
-@unit("°C") tf_hc: Temp,
+@unit("°C") floorHeatingFlowTemperature: Temp,
 b1: Byte,
 b2: Byte,
-@unit("°C") tb: Temp,
+@unit("°C") domesticHotWaterTemperature: Temp,
 }
 
-/** Operating status and outside temperature; TEM selector 11 01. Includes the confirmed FB2 mixer-close indication. Planned name: OperatingStatus_1101 (deferred until coordinated migration). */
+/** Operating status and outside temperature; TEM selector 11 01. Includes the confirmed FB2 mixer-close indication. */
 @passive 
 @zz(BROADCAST)
 @id(0x10, 0xa, 0x11, 1)
-model Status1a {
-@unit("°C") ta: Temp,
+model OperatingStatus_1101 {
+@unit("°C") outsideTemperature: Temp,
 Flag0: BI0,
 Flag1: BI1,
 Flag2: BI2,
@@ -305,15 +305,15 @@ Mixer_Close: BI6,
  * 15 min of direct mixer-close readings. Physical TEM 8 is unconnected;
  * this is not M4.2 current, a confirmed terminal state, or M17 status. */
 Flag7: BI7,
-/** DHW loading/run-on candidate corresponding to Status0a.BWR_Ventil.
+/** DHW loading/run-on candidate corresponding to OperatingStatus_1100.dhwLoadingStatus.
  * Physical TEM 13 (M5) versus TEM 11 (K11) not distinguished; not proof that
  * the air-source compressor or M17 is running. */
-BWR_Aktiv: BI0,
+dhwLoadingStatus: BI0,
 Bit1: BI1,
-/** Candidate corresponding to Status0a.Bit10 / FA2 stage activity.
+/** Candidate corresponding to OperatingStatus_1100.fa2StageActive / FA2 stage activity.
  * test1: 205/207 next-FA2 pairs agree within 10 s; two transition samples
  * agree with the preceding FA2 state instead. No physical output proven. */
-Bit2: BI2,
+fa2StageActive: BI2,
 Bit3: BI3,
 Bit4: BI4,
 Bit5: BI5,
@@ -325,45 +325,45 @@ b4: Byte,
 b5: Byte,
 }
 
-/** Temperature values; TEM selector 10 01. Individual sensor assignments remain provisional. Planned name: TemperatureValues_1001 (deferred until coordinated migration). */
+/** Temperature values; TEM selector 10 01. Individual sensor assignments remain provisional. */
 @passive 
 @zz(BROADCAST)
 @id(0x10, 0xa, 0x10, 1)
-model Status1b {
-/** Legacy name: TWV candidate; same physical-assignment caveats as Status0b.tf_hp. */
-@unit("°C") tf_hp: Temp,
+model TemperatureValues_1001 {
+/** Legacy name: TWV candidate; same physical-assignment caveats as TemperatureValues_1000.heatPumpFlowTemperature. */
+@unit("°C") heatPumpFlowTemperature: Temp,
 n1: Zehntel,
 /** Legacy name: matches 00-02 HK2 (THV2, input 43) in all 20 nearest-time
  * pairs in ebusd.cool4.log (max separation 6.634 s). Operator locates this
  * sensor at the ground-source heat-pump inlet; do not equate it with input 48. */
-tr: Temp,
+groundSourceInletTemperature: Temp,
 n2: Zehntel,
 /** software water temperature */
-@unit("°C") tb: Temp,
+@unit("°C") domesticHotWaterTemperature: Temp,
 }
 
-/** Minute counter and partly unknown status data; TEM selector 11 02. Planned name: TimeAndStatus_1102 (deferred until coordinated migration). */
+/** Minute counter and partly unknown status data; TEM selector 11 02. */
 @passive 
 @zz(BROADCAST)
 @id(0x10, 0xa, 0x11, 0x2)
-model Status2a {
+model TimeAndStatus_1102 {
 b1: Byte,
 b2: Byte,
-Mins: UIN,
+minutes: UIN,
 /** HK1 effective state (test3-5): 01 = heating/day, 00 = setback/night, 04 = off (standby, summer, manual). */
-b3: Byte,
+operatingState: Byte,
 /** HK1 operating mode as 03-50: 0 standby, 1 automatic, 2 heating, 3 setback, 4 summer, 5 manual. */
-b4: Byte,
+operatingMode: Byte,
 b5: Byte,
 /** HK1 clock program coding: 1 + 2 * program (program 1/2/3 -> 01/03/05); 01 in other modes. */
-b6: Byte,
+timeProgram: Byte,
 }
 
-/** Partly unknown controller data; TEM selector 10 02. The legacy bit-field interpretation is unverified. Planned name: ControllerData_1002 (deferred until coordinated migration). */
+/** Partly unknown controller data; TEM selector 10 02. The legacy bit-field interpretation is unverified. */
 @passive 
 @zz(BROADCAST)
 @id(0x10, 0xa, 0x10, 0x2)
-model Status2b {
+model ControllerData_1002 {
 Bit0: BI0,
 Bit1: BI1,
 Bit2: BI2,
@@ -385,35 +385,35 @@ Bit14: BI6,
 Bit15: BI7,
 }
 
-/** Minute counter and partly unknown status data; TEM selector 11 03. Planned name: TimeAndStatus_1103 (deferred until coordinated migration). */
+/** Minute counter and partly unknown status data; TEM selector 11 03. */
 @passive 
 @zz(BROADCAST)
 @id(0x10, 0xa, 0x11, 0x3)
-model Status3a {
+model TimeAndStatus_1103 {
 b1: Byte,
 b2: Byte,
 /** Minutes since Monday 00:00; checked against 07 00 and 30 00 captures (docs/FB-Initialization.md). */
-Mins: UIN,
-/** HK2 effective state, as Status2a.b3: 01 = heating/day, 00 = setback/night, 04 = off. */
-b5: Byte,
-/** HK2 operating mode as 03-50 (see Status2a.b4). */
-b6: Byte,
+minutes: UIN,
+/** HK2 effective state, as TimeAndStatus_1102.operatingState: 01 = heating/day, 00 = setback/night, 04 = off. */
+operatingState: Byte,
+/** HK2 operating mode as 03-50 (see TimeAndStatus_1102.operatingMode). */
+operatingMode: Byte,
 qB3: Byte,
-/** HK2 clock program coding: 1 + 2 * program (see Status2a.b6). */
-b4: Byte,
+/** HK2 clock program coding: 1 + 2 * program (see TimeAndStatus_1102.timeProgram). */
+timeProgram: Byte,
 }
 
-/** Temperature targets and partly unknown values; TEM selector 10 03. Circuit assignments remain provisional. Planned name: TemperatureTargets_1003 (deferred until coordinated migration). */
+/** Temperature targets and partly unknown values; TEM selector 10 03. Circuit assignments remain provisional. */
 @passive 
 @zz(BROADCAST)
 @id(0x10, 0xa, 0x10, 0x3)
-model Status3b {
+model TemperatureTargets_1003 {
 n1: Zehntel,
 n2: Zehntel,
-TF_HC_target: Temp,
+heatingCircuitTargetTemperature: Temp,
 n3: Zehntel,
 /** Service water target temperature */
-@unit("°C")TB_target: Temp,
+@unit("°C")hotWaterTargetTemperature: Temp,
 }
 
 enum Values_manufacturer {

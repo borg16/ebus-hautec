@@ -10,8 +10,8 @@ Ablauf: Start HK1 Standby / HK2 Uhrenprogramm 1; 22:03 HK2 → Standby; 22:18 HK
 | Quelle | Feld | Standby | Automatik |
 |---|---|---|---|
 | FB-Antwort `10 0A / 20 <Block>` (FB1 Block `01`, FB2 Block `0B`) | `Betriebsart`, `Uhrenprogramm` | `00` | `01` (Programm 1 = `00`) |
-| Broadcast `10 0A 11 02` (HK1) | `Status2a.b4` (Betriebsart) | `00` | `01` |
-| Broadcast `10 0A 11 03` (HK2) | `Status3a.b6` (Betriebsart) | `00` | `01` |
+| Broadcast `10 0A 11 02` (HK1) | `TimeAndStatus_1102.operatingMode` (Betriebsart) | `00` | `01` |
+| Broadcast `10 0A 11 03` (HK2) | `TimeAndStatus_1103.operatingMode` (Betriebsart) | `00` | `01` |
 
 Alle Betriebsarten: Abschnitt Test5.
 
@@ -80,5 +80,5 @@ getestet); Verhalten von HK1 in den Modi 2–5 (nur HK2 gemessen).
    beobachten: übernimmt `11 02`/`11 03` den Wert, und zeigt FB Block `20` ihn an?
 2. Uhrenprogramm 2/3 per Schreiben: kein Parameter bekannt; per `20 0B`-Byte 2 beobachten,
    ob ein separater Selektor existiert (FB-Änderung mit Log vergleichen).
-3. Erst danach Home-Assistant-`select`-Entitäten mit Lesepfad `Status2a`/`Status3a`
+3. Erst danach Home-Assistant-`select`-Entitäten mit Lesepfad `TimeAndStatus_1102`/`TimeAndStatus_1103`
    und Schreibpfad `P03_50_*_set` anlegen.

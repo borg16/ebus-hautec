@@ -122,7 +122,7 @@ Rücknahme, auch weit oberhalb der vermuteten Vorlauf-Untergrenze.
   07-14 = 2 und ist kein unabhängiger Nachweis berechneten HK2-Kühlbedarfs.
 - Nur drei erfasste 06-23-Schreibungen, jeweils Expert-Freigabe `00 00 51 00`.
   09-35, 06-10, 06-11 und 07-14 wurden im Mitschnitt nicht neu gelesen.
-- Status0a.Bit2 stimmt in allen elf Stichproben mit der folgenden FA1-Stufe
+- OperatingStatus_1100.stage2Enable stimmt in allen elf Stichproben mit der folgenden FA1-Stufe
   überein. Die grobe Abtastung macht es weiterhin ungeeignet zur vollständigen
   Erfassung der kurzen Laufphasen.
 

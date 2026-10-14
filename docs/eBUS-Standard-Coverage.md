@@ -95,8 +95,8 @@ assignment follows from the documented flag.
 
 The standard layout is already present. The upstream `RcOperation` model names
 the first temperature as boiler temperature and the last as return temperature;
-it also enumerates emission-test values. Here those fields are `tr_hp` and
-`tr_hp2`, and `Emissionstest` has no enumeration. English standard names would
+it also enumerates emission-test values. Here those fields are `heatPumpReturnTemperature` and
+`heatPumpReturnTemperature2`, and `Emissionstest` has no enumeration. English standard names would
 reduce ambiguity, while the actual TEM sensor mapping still requires evidence.
 
 ## Missing standard definitions

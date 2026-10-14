@@ -39,7 +39,7 @@ Vorher stehen bereits passive Daten zur Verfügung:
 | FA1-Stufe und grober Vorlauf | 05 03 | etwa 8 s |
 | Normierte Anforderung und WE1-Kandidat B | 05 01 | etwa 20 s |
 | Rücklauf | 08 01 | etwa 30 s |
-| Feiner Vorlauf | Status0b / 10 00 | etwa 80 s |
+| Feiner Vorlauf | TemperatureValues_1000 / 10 00 | etwa 80 s |
 
 Die Zuordnung des Bytes B zur direkten WE1-Anforderung wurde in früheren
 Versuchen gestützt. Hier wird B ausdrücklich als passiver Wert ausgewiesen,
@@ -51,7 +51,7 @@ nicht sämtliche Einflüsse vorhandener Buskommunikation aus; Expert-Freigaben
 und andere Abfragen liefen bereits im frühen Abschnitt.
 
 Die fehlenden direkten Vorlaufwerte werden weder interpoliert noch durch
-bis zu 80 s alte Status0b-Werte als vermeintlich zeitgleiche Messung ersetzt.
+bis zu 80 s alte TemperatureValues_1000-Werte als vermeintlich zeitgleiche Messung ersetzt.
 Alle zeitlichen Abstände stehen in der [Zyklustabelle als CSV](../cooling10-output/cycles.csv).
 
 ## Schaltphasen
@@ -109,7 +109,7 @@ Die letzte Pause endet mit dem Log nach wenigen Sekunden und ist unvollständig.
 
 Im gesamten spät direkt erfassten Abschnitt beträgt das Vorlaufminimum
 19,7 °C. Die früheren passiven Vorlaufstichproben liegen ebenfalls oberhalb
-18 °C (FA1 grob mindestens 19,0 °C; Status0b mindestens 19,9 °C).
+18 °C (FA1 grob mindestens 19,0 °C; TemperatureValues_1000 mindestens 19,9 °C).
 Für den frühen Abschnitt besteht jedoch keine lückenlose direkte Messreihe;
 kurze Zwischenverläufe dürfen daraus nicht ausgeschlossen werden.
 
@@ -169,7 +169,7 @@ Daten weniger gezielt als der Vergleich der Anforderungsempfindlichkeit.
 - 00-02 HK2 in den 45 direkten Abfragen: **22,5 → 22,2 °C**.
 - Fünf erfasste 06-23-Schreibungen, ausschließlich Expert-Freigaben
   `00 00 51 00`. Keine Rücklesung von 09-35, 06-10, 06-11 oder 07-14.
-- Status0a.Bit2 passt in allen **14** Stichproben zur folgenden FA1-Stufe.
+- OperatingStatus_1100.stage2Enable passt in allen **14** Stichproben zur folgenden FA1-Stufe.
   Die Abtastung von etwa 80 s erfasst die kurzen Phasen nicht vollständig.
 - Je 136 FA1-/FA2-Statusnummern und alle 37 Fehlergerät/-code-Paare sind 0;
   FA2 meldet durchgehend Stufe 0. Nicht gemeldete interne Begrenzungen sind

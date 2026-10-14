@@ -4,8 +4,8 @@ Die Betriebsstundenzähler zählen die Anforderung der Stufen (flame), nicht den
 Verdichterlauf. Dieses Skript trennt deshalb pro Zeitschritt:
 
 * Anforderung Stufe 1/2   (Burner1/Burner2 ``flame``)
-* Warmwasser              (``bwr_aktiv`` aus Broadcast/Status1a)
-* Verdichter wahrscheinlich aktiv: Spreizung Vorlauf - Rücklauf (Status0b)
+* Warmwasser              (``dhwloadingstatus`` aus Broadcast/OperatingStatus_1101)
+* Verdichter wahrscheinlich aktiv: Spreizung Vorlauf - Rücklauf (TemperatureValues_1000)
   größer als ``--spread`` Kelvin. Die Hausleistung wird nur ausgewiesen
   (Mittelwert, Überschuss über Grundlast), weil andere Verbraucher stören.
 
@@ -18,12 +18,12 @@ import datetime as dt
 
 from vm_query import _ts, query_range
 
-STATUS0B = 'topic="ebusd/Broadcast/Status0b"'
+TEMPERATURE_VALUES_1000 = 'topic="ebusd/Broadcast/TemperatureValues_1000"'
 QUERIES = {
-    "tf": f"ebus_tf_hp_value{{{STATUS0B}}}",
-    "tr": f"ebus_tr_hp_value{{{STATUS0B}}}",
-    "tb": f"ebus_tb_value{{{STATUS0B}}}",
-    "ww": 'ebus_bwr_aktiv_value{topic="ebusd/Broadcast/Status1a"}',
+    "tf": f"ebus_heatpumpflowtemperature_value{{{TEMPERATURE_VALUES_1000}}}",
+    "tr": f"ebus_heatpumpreturntemperature_value{{{TEMPERATURE_VALUES_1000}}}",
+    "tb": f"ebus_domestichotwatertemperature_value{{{TEMPERATURE_VALUES_1000}}}",
+    "ww": 'ebus_dhwloadingstatus_value{topic="ebusd/Broadcast/OperatingStatus_1101"}',
     "f1": 'ebus_flame_value{topic=~"ebusd/Burner1/.*"}',
     "f2": 'ebus_flame_value{topic=~"ebusd/Burner2/.*"}',
     "pow": "senec_ENERGY_GUI_HOUSE_POW",

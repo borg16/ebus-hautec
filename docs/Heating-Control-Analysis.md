@@ -436,7 +436,7 @@ Für den folgenden Abgleich wird ausschließlich die bestätigte Log-Zeit verwen
 In `10 FE 10 0A`, Nutzdatenkennung
 `11 01`, wechselt Bit 6 des ersten Statusbytes. Das ist das fünfte Nutzdatenbyte
 (Index 4, einschließlich der Kennung `11 01`) und entspricht
-dem damaligen Feld `Broadcast.Status1a.Flag6`, inzwischen
+dem damaligen Feld `Broadcast.OperatingStatus_1101.Flag6`, inzwischen
 `Broadcast.OperatingStatus_1101.Mixer_Close` in `broadcast.tsp`.
 
 | Log-Zeit | Zeile | Erstes Statusbyte | Flag6 |

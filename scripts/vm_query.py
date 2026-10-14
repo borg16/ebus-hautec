@@ -1,7 +1,7 @@
 """Kleine Hilfe für Abfragen der ebus-Daten in VictoriaMetrics (nur Standardbibliothek).
 
 Beispiel:
-    python3 scripts/vm_query.py 'ebus_tf_hp_value{topic="ebusd/Broadcast/Status0b"}' -- -6h now 1m
+    python3 scripts/vm_query.py 'ebus_heatpumpflowtemperature_value{topic="ebusd/Broadcast/TemperatureValues_1000"}' -- -6h now 1m
     python3 scripts/vm_query.py --all ebus_startcounter_value -- -8d now 1h
 """
 import argparse

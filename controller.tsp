@@ -734,7 +734,7 @@ namespace _15 {
     antwort: Zahlenantwort<Prozent10>;
   }
 
-  // Unconfirmed heating-pump on/off candidate; compare Status0a.Running and TEM 6.
+  // Unconfirmed heating-pump on/off candidate; compare OperatingStatus_1100.heatingCircuitPumpEnable and TEM 6.
   // Per schematic TEM 6 feeds M4.1/M4.2 through K11, not M17. No electrical
   // mapping or direct actuator-write semantics established by this parameter.
   /** 01-20: TEM 01-20; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:144; input/complete.log:5453. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
@@ -783,7 +783,7 @@ namespace _15 {
   }
 
   // Observed HK2 mixer command: +100 = open, 0 = no command, -100 = close.
-  // Compare Status1a.Flag5 / Mixer_Close: 105/105 close-time pairs match in
+  // Compare OperatingStatus_1101.Flag5 / Mixer_Close: 105/105 close-time pairs match in
   // cool6/8/9/10; pulsed cool4/5 have 11/34 mismatches at larger time gaps.
   // TEM 15 drives KT15 Y1, not a mixer motor. K3 follows KT15's 1000 s
   // off-delay only while TEM 26 supplies it; TEM 16 is unused in the plan.

@@ -5,7 +5,7 @@ Zeiten sind Log-Zeiten, als Europe/Berlin eingeordnet. Auswertung am 01.10.2026;
 ausschließlich offline, keine Schreibzugriffe auf die Anlage.
 
 **Folgevergleich:** Die [cool5-Auswertung](Cooling-Test-2026-10-01-cool5.md)
-ordnet `Status0a.Bit2` mit 376 übereinstimmenden Stichproben über fünf
+ordnet `OperatingStatus_1100.stage2Enable` mit 376 übereinstimmenden Stichproben über fünf
 Kühlmitschnitte der 100-%-Stufe zu. Das Bit ist kein physischer Laufnachweis.
 
 ## Ergebnis
@@ -86,7 +86,7 @@ Der Wert steigt zunächst von 21,4 auf 22,0 °C und fällt erst später leicht a
 **Alle 47 direkten Abfragen zwischen 23:40:00 und 23:51:32 zeigen 22,0 °C.**
 Die Rücklauf- und Vorlaufwerte anderer Eingänge ändern sich gleichzeitig.
 
-Das dritte Temperaturwort nach Selektor `10 01`, aktuell `Status1b.tr`,
+Das dritte Temperaturwort nach Selektor `10 01`, aktuell `TemperatureValues_1001.tr`,
 stimmt in **allen 20 Paaren** mit der jeweils zeitlich nächsten direkten
 HK2-Abfrage exakt überein; größter Zeitabstand 6,634 s. Damit ist seine
 Zuordnung zu THV2 / Eingang 43 für diesen Mitschnitt gut belegt. Es ist

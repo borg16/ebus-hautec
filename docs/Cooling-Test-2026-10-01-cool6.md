@@ -55,7 +55,7 @@ Sekunden mit 0,5-°C-Auflösung vor, als feiner TWV-Broadcast ungefähr alle
 80 Sekunden. Diese Quellen sind getrennt dargestellt. Der direkte Rücklauf
 bestätigt das bisherige 08-01-Feld: 177 zeitnahe Paare unterscheiden sich
 um höchstens 0,1 K bei höchstens 3,686 s Abstand. HK2 stimmt in allen 67
-zeitnahen Paaren mit `Status1b.tr` überein (höchstens 1,612 s Abstand).
+zeitnahen Paaren mit `TemperatureValues_1001.tr` überein (höchstens 1,612 s Abstand).
 
 ## Ablauf und Bedienänderungen
 
@@ -179,7 +179,7 @@ wurden nicht verändert.
 
 ### Bit 2: die bisherige zeitliche Faustregel hat eine Ausnahme
 
-66 von 67 Status0a-Stichproben stimmen mit „nächste FA1-Stufe = 100 %“ überein.
+66 von 67 OperatingStatus_1100-Stichproben stimmen mit „nächste FA1-Stufe = 100 %“ überein.
 Um **20:00:07.153** ist Bit 2 noch 1 (Zeile 14843); die folgende FA1-Meldung
 5,667 s später meldet bereits 50 %. Das Bit passt dort zur vorherigen
 100-%-Phase. Der bisherige Befund aus fünf Logs war korrekt, darf aber nicht
