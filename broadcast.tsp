@@ -390,15 +390,17 @@ Bit15: BI7,
 @zz(BROADCAST)
 @id(0x10, 0xa, 0x11, 0x3)
 model TimeAndStatus_1103 {
-b1: Byte,
-b2: Byte,
+/** Always 0 */
+@maxLength(2)
+ign: IGN,
 /** Minutes since Monday 00:00; checked against 07 00 and 30 00 captures (docs/FB-Initialization.md). */
 minutes: UIN,
 /** HK2 effective state, as TimeAndStatus_1102.operatingState: 01 = heating/day, 00 = setback/night, 04 = off. */
 operatingState: Byte,
 /** HK2 operating mode as 03-50 (see TimeAndStatus_1102.operatingMode). */
 operatingMode: Byte,
-qB3: Byte,
+/** Always 0 */
+ign2: IGN,
 /** HK2 clock program coding: 1 + 2 * program (see TimeAndStatus_1102.timeProgram). */
 timeProgram: Byte,
 }
@@ -413,7 +415,8 @@ n2: Zehntel,
 heatingCircuitTargetTemperature: Temp,
 n3: Zehntel,
 /** Service water target temperature */
-@unit("°C")hotWaterTargetTemperature: Temp,
+@unit("°C")
+hotWaterTargetTemperature: Temp,
 }
 
 enum Values_manufacturer {

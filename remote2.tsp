@@ -42,7 +42,6 @@ model KonfigurationsAnforderungReglerAnBedienteil2 {
 model Statusblock04Bedienteil2 {
 
 @in
-
 data: Statusblock,
 }
 
@@ -51,7 +50,6 @@ data: Statusblock,
 model Statusblock05Bedienteil2 {
 
 @in
-
 data: Statusblock,
 }
 
@@ -61,11 +59,9 @@ data: Statusblock,
 model DatenAenderungsabfrageBedienteil2 {
 
 @out
-
 DataQ: DatenAenderungsabfrage,
 
 @in
-
 Answer: DatenAenderungsantwort,
 }
 
@@ -79,62 +75,62 @@ Answer: DatenAenderungsantwort,
 model DatumUhrzeitBedienteil2 {
 
 @in
-
 data2: ZeitUndWarmwassertemperatur,
 }
 
+/** HK2 cooling-page values; test8 identifies 3-4 (Kuehl) and 3-5 (b). */
 @zz(0x91)
 @id(0x10, 0xa, 0x21, 0xb)
 model Parameterblock210BBedienteil2 {
 
 @in
-
 data: KuehlParameter210B,
 }
 
-/** Temperatur-Sollwerte aus Bedienteil 2 */
+/** Temperatur-Sollwerte aus Bedienteil 2.
+ * test8 captures HK2 day/night/WW values 21.5 / 18.5 / 51.0 °C.
+ */
 @zz(0x91)
 @id(0x10, 0xa, 0x20, 0xb)
 model TemperaturSollwerte200BBedienteil2 {
 
 @in
-
 data: TemperaturSollwerte,
 }
 
+/** HK2 3-8 data; test8 identifies the signed Hgr value as -9.5. */
 @zz(0x91)
 @id(0x10, 0xa, 0x21, 0xc)
 model Parameterblock210CBedienteil2 {
 
 @in
-
 data: Parameterdaten210C,
 }
 
+/** HK2 heating curve; test8 captures slope 27 and footpoint 23.0 °C. */
 @zz(0x91)
 @id(0x10, 0xa, 0x20, 0xc)
 model Heizkennlinie200CBedienteil2 {
 
 @in
-
 data: HeizkennlinienParameter200C,
 }
 
+/** HK2 3-0 protection temperature; test8 captures 11.0 °C. */
 @zz(0x91)
 @id(0x10, 0xa, 0x21, 0xd)
 model Parameterblock210DBedienteil2 {
 
 @in
-
 data: RaumschutzParameter210D,
 }
 
+/** HK2 heating limits and influence values; test8 confirms four changed fields. */
 @zz(0x91)
 @id(0x10, 0xa, 0x20, 0xd)
 model Heizgrenzen200DBedienteil2 {
 
 @in
-
 data: HeizgrenzenParameter200D,
 }
 
@@ -147,7 +143,6 @@ data: HeizgrenzenParameter200D,
 model ZeitstatusBedienteil2 {
 
 @out
-
 data: RemoteTimeSyncData,
 }
 
@@ -156,7 +151,6 @@ data: RemoteTimeSyncData,
 model Parameterblock3101Bedienteil2 {
 
 @out
-
 data: Parameterdaten3101,
 }
 
@@ -165,7 +159,6 @@ data: Parameterdaten3101,
 model TemperaturSollwerte3001Bedienteil2 {
 
 @out
-
 data: TemperaturSollwerte3001,
 }
 
@@ -174,14 +167,12 @@ data: TemperaturSollwerte3001,
 model Parameterblock3102Bedienteil2 {
 
 @out
-
 data: Parameterdaten3102,
 }
 
 @zz(0x91)
 @id(0x10, 0xa, 0x30, 0x2)
 model Parameterblock3002Bedienteil2 {
-
 @out
 
 data: Parameterdaten3002,
@@ -192,7 +183,6 @@ data: Parameterdaten3002,
 model Parameterblock3103Bedienteil2 {
 
 @out
-
 data: Parameterdaten3103,
 }
 
@@ -201,7 +191,6 @@ data: Parameterdaten3103,
 model Parameterblock3003Bedienteil2 {
 
 @out
-
 data: Parameterdaten3003,
 }
 
@@ -210,7 +199,6 @@ data: Parameterdaten3003,
 model SteuerblockD114Bedienteil2 {
 
 @out
-
 data: UnbekannterSteuerblock,
 }
 
@@ -219,7 +207,6 @@ data: UnbekannterSteuerblock,
 model SteuerblockD115Bedienteil2 {
 
 @out
-
 data: UnbekannterSteuerblock,
 }
 
@@ -229,7 +216,6 @@ data: UnbekannterSteuerblock,
 model FachmannKonfiguration09Bedienteil2 {
 
 @in
-
 data: Konfigurationsmatrix,
 }
 
@@ -239,7 +225,6 @@ data: Konfigurationsmatrix,
 model WaermepumpenStufenKonfiguration15Bedienteil2 {
 
 @in
-
 data: FachmannMatrix,
 }
 
@@ -249,7 +234,6 @@ data: FachmannMatrix,
 model FachmannKonfiguration17Bedienteil2 {
 
 @in
-
 data: FachmannMatrix,
 }
 
@@ -259,7 +243,6 @@ data: FachmannMatrix,
 model FachmannKonfiguration18Bedienteil2 {
 
 @in
-
 data: FachmannMatrix,
 }
 
@@ -269,9 +252,7 @@ data: FachmannMatrix,
 model FachmannKonfiguration19Bedienteil2 {
 
 @in
-
 data: FachmannMatrix,
 }
-
 
 }

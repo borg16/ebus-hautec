@@ -48,12 +48,12 @@ class StandardMessageTests(unittest.TestCase):
                                    "TEM;AB12Z;0123;0456"], output)
 
     def test_all_outside_temperature_bytes_in_both_directions_and_burners(self):
-        # Covers sign boundaries, -1 (FF), positive values, 3F, and SCH's 80 replacement.
-        # This also catches ebusd's unsigned fallback for unmapped negative enum values.
+        # Covers sign boundaries, -1 (FF), positive values, 3F (63 = unavailable),
+        # and SCH's 80 replacement. The field must stay numeric (no value list).
         telegrams, expected = [], []
         for burner in (0x03, 0x13):
             for raw in range(256):
-                value = ("unavailable" if raw == 0x3f else "-" if raw == 0x80
+                value = ("-" if raw == 0x80
                          else str(raw if raw < 128 else raw - 256))
                 telegrams.extend([
                     f"10{burner:02x}050105000c33{raw:02x}64/",
@@ -73,7 +73,7 @@ class StandardMessageTests(unittest.TestCase):
             "031005030a010048643117ff3f4000/",
         ])
         self.assertIn("Betriebsdaten1 QQ=10: Brennerabschalten;12;51;15;100", output)
-        self.assertIn("BetriebsdatenFeuerungsautomat1AnRegler: 0;0;0;0;1;0;0;1;0;100;24.5;23;-;unavailable", output)
+        self.assertIn("BetriebsdatenFeuerungsautomat1AnRegler: 0;0;0;0;1;0;0;1;0;100;24.5;23;-;63", output)
 
 
 if __name__ == "__main__":

@@ -20,143 +20,12 @@ model IdentificationData {
 }
 
 // 05 01 / 05 03 use 0x3f for unavailable outside temperature (OSI 7 pp. 17, 19).
-// ebusd cannot override SCH's replacement byte in CSV. Its value-list fallback
-// returns unsigned wire values, so explicitly map every valid negative SCH byte.
-// Normal reads show signed temperatures or "unavailable"; numeric enum reads (-n)
-// expose wire codes. JSON encodes mapped values as strings. See the coverage audit.
-enum OutsideTemperatureSpecialValues {
-  unavailable: 0x3f,
-  "-127": 0x81,
-  "-126": 0x82,
-  "-125": 0x83,
-  "-124": 0x84,
-  "-123": 0x85,
-  "-122": 0x86,
-  "-121": 0x87,
-  "-120": 0x88,
-  "-119": 0x89,
-  "-118": 0x8a,
-  "-117": 0x8b,
-  "-116": 0x8c,
-  "-115": 0x8d,
-  "-114": 0x8e,
-  "-113": 0x8f,
-  "-112": 0x90,
-  "-111": 0x91,
-  "-110": 0x92,
-  "-109": 0x93,
-  "-108": 0x94,
-  "-107": 0x95,
-  "-106": 0x96,
-  "-105": 0x97,
-  "-104": 0x98,
-  "-103": 0x99,
-  "-102": 0x9a,
-  "-101": 0x9b,
-  "-100": 0x9c,
-  "-99": 0x9d,
-  "-98": 0x9e,
-  "-97": 0x9f,
-  "-96": 0xa0,
-  "-95": 0xa1,
-  "-94": 0xa2,
-  "-93": 0xa3,
-  "-92": 0xa4,
-  "-91": 0xa5,
-  "-90": 0xa6,
-  "-89": 0xa7,
-  "-88": 0xa8,
-  "-87": 0xa9,
-  "-86": 0xaa,
-  "-85": 0xab,
-  "-84": 0xac,
-  "-83": 0xad,
-  "-82": 0xae,
-  "-81": 0xaf,
-  "-80": 0xb0,
-  "-79": 0xb1,
-  "-78": 0xb2,
-  "-77": 0xb3,
-  "-76": 0xb4,
-  "-75": 0xb5,
-  "-74": 0xb6,
-  "-73": 0xb7,
-  "-72": 0xb8,
-  "-71": 0xb9,
-  "-70": 0xba,
-  "-69": 0xbb,
-  "-68": 0xbc,
-  "-67": 0xbd,
-  "-66": 0xbe,
-  "-65": 0xbf,
-  "-64": 0xc0,
-  "-63": 0xc1,
-  "-62": 0xc2,
-  "-61": 0xc3,
-  "-60": 0xc4,
-  "-59": 0xc5,
-  "-58": 0xc6,
-  "-57": 0xc7,
-  "-56": 0xc8,
-  "-55": 0xc9,
-  "-54": 0xca,
-  "-53": 0xcb,
-  "-52": 0xcc,
-  "-51": 0xcd,
-  "-50": 0xce,
-  "-49": 0xcf,
-  "-48": 0xd0,
-  "-47": 0xd1,
-  "-46": 0xd2,
-  "-45": 0xd3,
-  "-44": 0xd4,
-  "-43": 0xd5,
-  "-42": 0xd6,
-  "-41": 0xd7,
-  "-40": 0xd8,
-  "-39": 0xd9,
-  "-38": 0xda,
-  "-37": 0xdb,
-  "-36": 0xdc,
-  "-35": 0xdd,
-  "-34": 0xde,
-  "-33": 0xdf,
-  "-32": 0xe0,
-  "-31": 0xe1,
-  "-30": 0xe2,
-  "-29": 0xe3,
-  "-28": 0xe4,
-  "-27": 0xe5,
-  "-26": 0xe6,
-  "-25": 0xe7,
-  "-24": 0xe8,
-  "-23": 0xe9,
-  "-22": 0xea,
-  "-21": 0xeb,
-  "-20": 0xec,
-  "-19": 0xed,
-  "-18": 0xee,
-  "-17": 0xef,
-  "-16": 0xf0,
-  "-15": 0xf1,
-  "-14": 0xf2,
-  "-13": 0xf3,
-  "-12": 0xf4,
-  "-11": 0xf5,
-  "-10": 0xf6,
-  "-9": 0xf7,
-  "-8": 0xf8,
-  "-7": 0xf9,
-  "-6": 0xfa,
-  "-5": 0xfb,
-  "-4": 0xfc,
-  "-3": 0xfd,
-  "-2": 0xfe,
-  "-1": 0xff,
-}
+// ebusd cannot override SCH's replacement byte (0x80) in CSV. A value list would
+// mark 0x3f, but Home Assistant's MQTT discovery then creates an enum sensor that
+// rejects every unlisted temperature. Keep a plain numeric SCH instead: 0x3f is
+// decoded as 63 °C and must be treated as unavailable by consumers.
 
-/** Signed outside temperature; 0x3f unavailable, 0x80 SCH replacement. */
-@values(OutsideTemperatureSpecialValues)
+/** Signed outside temperature; 63 (0x3f) means unavailable, 0x80 SCH replacement. */
 @unit("°C")
 scalar OutsideTemperature1Byte extends SCH;
 
@@ -379,7 +248,10 @@ model ZeitUndWarmwassertemperatur {
   remainingData: HEX;
 }
 
-/** Tag-, Nacht- und Warmwasser-Solltemperatur aus Menü 0B */
+/** Tag-, Nacht- und Warmwasser-Solltemperatur aus Menü 0B.
+ * The two-byte CommandCode contains the full block marker (e.g. 30 0b),
+ * followed by the three temperatures, mode/program bytes and remaining data.
+ */
 model TemperaturSollwerte {
   CommandCode: CommandCode;
   DayTemp: Temp;
@@ -439,7 +311,9 @@ model DatenAenderungsantwort {
   @in
   DataUnchanged: DataUnchanged;
 
-  /** Binary block selector, e.g. 0x0b or 0x0d for remote 2; not BCD. */
+  /** Binary block selector, not BCD: test8 reports 0x0b (setpoints/cooling),
+   * 0x0c (curve and signed Hgr) and 0x0d (heating limits/protection).
+   */
   @in
   Block: UCH;
 }
@@ -461,7 +335,9 @@ scalar Steilheit extends UIN;
 @divisor(10)
 scalar Hgr extends SIN;
 
-/** Teilweise entschlüsselte Parameterdaten aus Block 21 0C */
+/** Teilweise entschlüsselte Parameterdaten aus Block 21 0C.
+ * Response header is 31 0c. HK2 3-8 is Hgr; test8 observed -9.5 (a1 ff).
+ */
 model Parameterdaten210C {
   CommandCode: CommandCode;
   x: Temp;
@@ -475,7 +351,10 @@ model Parameterdaten210C {
 
 scalar ChangeCounter extends UCH;
 
-/** Heizgrenzen- und Raumeinflussparameter aus Block 20 0D */
+/** Heizgrenzen- und Raumeinflussparameter aus Block 20 0D.
+ * Response header is 30 0d. test8 confirms Heizgrenze, HeizGrAbs,
+ * StartVorhaltezeit and VerstRaumeinfluss at their current byte positions.
+ */
 model HeizgrenzenParameter200D {
   CommandCode: CommandCode;
   Zwei: Zwei;
@@ -489,7 +368,9 @@ model HeizgrenzenParameter200D {
 @maxLength(10)
 scalar Zehn extends HEX;
 
-/** Teilweise entschlüsselte Raumschutzparameter aus Block 21 0D */
+/** Teilweise entschlüsselte Raumschutzparameter aus Block 21 0D.
+ * Response header is 31 0d; test8 confirms RaumSchutz=11.0 °C.
+ */
 model RaumschutzParameter210D {
   CommandCode: CommandCode;
   RaumSchutz: Temp;
@@ -501,7 +382,10 @@ scalar Steil extends UCH;
 @maxLength(7)
 scalar Sieben extends HEX;
 
-/** Teilweise entschlüsselte Heizkennlinienparameter aus Block 20 0C */
+/** Teilweise entschlüsselte Heizkennlinienparameter aus Block 20 0C.
+ * Response header is 30 0c, followed by slope, seven opaque bytes, footpoint
+ * and key. test8 confirms slope=27 and footpoint=23.0 °C for HK2.
+ */
 model HeizkennlinienParameter200C {
   CommandCode: CommandCode;
   Steil: Steil;
@@ -510,7 +394,9 @@ model HeizkennlinienParameter200C {
   Key: Key;
 }
 
-/** Teilweise entschlüsselte Kühlparameter aus Block 21 0B */
+/** Teilweise entschlüsselte Kühlparameter aus Block 21 0B.
+ * Response header is 31 0b. test8 confirms Kuehl=21.5 °C and b=9.5.
+ */
 model KuehlParameter210B {
   CommandCode: CommandCode;
   /** Vorzeichenbehaftet; hier ändert sich die Behaglichkeit (-1,5 K -> +1,0 K: f1 ff -> 0a 00, 2026-10-12). */
@@ -576,7 +462,7 @@ model Heizgrenzen03Rohdaten {
 /** Teilweise entschlüsselter Statusblock (Kennung 00 04 bzw. 00 05) */
 model Statusblock {
   CommandCode: CommandCode;
-  T_Room: Zehntel;
+  T_Room: Temp;
   b: Byte;
   b_1: Byte;
 }

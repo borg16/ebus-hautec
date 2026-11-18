@@ -52,24 +52,41 @@ All 15,231 captured 05 03 messages use `3F` in that field. The initial replay of
 `031005030a010048643117ff3f4000` displayed `63`, a spurious temperature.
 
 Both this field and the 05 01 `TAussenIst` field now use the shared
-`OutsideTemperature1Byte` scalar. Normal reads return signed temperature values
-or the explicit state `unavailable` for `3F`. The ordinary `SCH` replacement
-`80` remains `-` (JSON null). The unused legacy `Aussentemperatur` alias also
-inherits the corrected scalar. Field names are retained for existing consumers.
+`OutsideTemperature1Byte` scalar, a plain signed `SCH` with unit °C. The
+ordinary `SCH` replacement `80` remains `-` (JSON null). The unused legacy
+`Aussentemperatur` alias also inherits the scalar. Field names are retained
+for existing consumers.
 
 The installed ebusd/TypeSpec combination cannot configure a custom numeric
-replacement byte. The implementation therefore uses `SCH` with a value list.
-An explicit mapping of negative wire bytes is necessary because ebusd's
-value-list fallback prints unsigned codes. Tests cover all 256 byte values
-for both services on both burners, plus observed extended TEM payloads.
+replacement byte, so `3F` decodes as `63`. An earlier version mapped `3F` to
+`unavailable` via a value list (with every negative byte listed explicitly,
+because ebusd's value-list fallback prints unsigned codes). That was dropped:
+ebusd's Home Assistant MQTT discovery turns any field with a value list into an
+enum sensor whose options are only the listed entries, so HA rejected every
+positive temperature (`Ignoring invalid option ... got '9'`) and lost unit,
+graphs and statistics. Tests cover all 256 byte values for both services on
+both burners, plus observed extended TEM payloads.
 
-**Consumer behavior:** default text reads give values such as `-30`, `15`, or
-`unavailable`. JSON encodes mapped negatives and `unavailable` as strings;
-unmapped positive values remain numeric. Treat `unavailable` as missing and
-convert numeric strings when required. With `ebusctl read -n`, mapped values
-are raw enum codes (e.g. 226 for -30 and 63 for unavailable), not decoded
-temperatures. This mapping is an explicit state, not a custom JSON-null
-replacement. See [ebusd's value-list decoding](https://github.com/john30/ebusd/blob/master/src/lib/ebus/data.cpp).
+**Consumer behavior:** reads return numeric values such as `-30`, `15` or `63`.
+Treat `63` as unavailable; a real outside temperature of 63 °C is implausible.
+The 05 03 `OutsideTemperature` field is always `63` in captured traffic, so
+it is effectively unused. In Home Assistant, filter it with a template sensor:
+
+```yaml
+template:
+  - sensor:
+      - name: "Außentemperatur Regler"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: >
+          {% set v = states('sensor.ebusd_burner1_betriebsdaten1_taussenist') %}
+          {{ v if v not in ['63', 'unknown', 'unavailable'] else none }}
+        availability: >
+          {{ states('sensor.ebusd_burner1_betriebsdaten1_taussenist') not in ['63', 'unknown', 'unavailable'] }}
+```
+
+Adjust the entity ID to the one ebusd's discovery created.
 
 ### 05 0D: documented flag hidden among raw bytes
 

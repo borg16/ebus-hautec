@@ -1,7 +1,7 @@
 # Zugriff auf die ebus-Daten in VictoriaMetrics
 
 Alle ebusd-Nachrichten (per MQTT und Telegraf) liegen in VictoriaMetrics unter
-`http://raspi:8428`. Die Prometheus-kompatible API genügt für Analysen.
+`http://raspi:8428` oder `http://192.168.87.46:8428`. Die Prometheus-kompatible API genügt für Analysen.
 
 ## Hilfsskript
 

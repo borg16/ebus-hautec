@@ -99,9 +99,9 @@ missing standard services, incomplete fields, and observed TEM deviations.
 Identification now exposes the full five-character `id`, `softwareversion`, and
 `hardwareversion`, alongside `manufacturer`. The slave-reply command is
 `Signals.Identification` (formerly `Signals.Geraeteidentifikation`).
-Outside temperature in `05 01` and `05 03` reports signed values and the explicit
-state `unavailable` for `3F`. Mapped negative values are strings in JSON;
-`read -n` exposes raw enum codes. See the audit for consumer handling and tests.
+Outside temperature in `05 01` and `05 03` is a plain signed numeric value.
+The standard's "unavailable" marker `3F` decodes as `63` °C and must be
+filtered by consumers. See the audit for the reasoning and a Home Assistant filter.
 
 ## ControlCommands broadcast (08 02)
 

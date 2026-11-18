@@ -64,37 +64,42 @@ namespace Remote1 {
     @in data1: ZeitUndWarmwassertemperatur;
   }
 
+  /** HK1 cooling-page values; shared layout maps 3-4 to Kuehl and 3-5 to b. */
   @zz(0x90)
   @id(0x10, 0xa, 0x21, 0xb)
   model Parameterblock210BBedienteil1 {
     @in data: KuehlParameter210B;
   }
 
-  /** Temperatur-Sollwerte aus Bedienteil 1 */
+  /** HK1 day/night/WW setpoints; same decoded fields as the HK2 message. */
   @zz(0x90)
   @id(0x10, 0xa, 0x20, 0xb)
   model TemperaturSollwerte200BBedienteil1 {
     @in data: TemperaturSollwerte;
   }
 
+  /** HK1 3-8 signed Hgr data; same decoded field as the HK2 message. */
   @zz(0x90)
   @id(0x10, 0xa, 0x21, 0xc)
   model Parameterblock210CBedienteil1 {
     @in data: Parameterdaten210C;
   }
 
+  /** HK1 heating curve; decoded fields are slope and footpoint. */
   @zz(0x90)
   @id(0x10, 0xa, 0x20, 0xc)
   model Heizkennlinie200CBedienteil1 {
     @in data: HeizkennlinienParameter200C;
   }
 
+  /** HK1 3-0 protection temperature; same decoded field as the HK2 message. */
   @zz(0x90)
   @id(0x10, 0xa, 0x21, 0xd)
   model Parameterblock210DBedienteil1 {
     @in data: RaumschutzParameter210D;
   }
 
+  /** HK1 heating limit, setback limit, lead time and room influence values. */
   @zz(0x90)
   @id(0x10, 0xa, 0x20, 0xd)
   model Heizgrenzen200DBedienteil1 {
