@@ -61,7 +61,7 @@ Einstellung laut Betreiber vom 18.12.2026:
 ## Abschaltung des Heizkreises seit 17.12.2026
 
 Vom 14.11. bis 16.12.2026 lag Phase A an keinem Tag unter ~83 W: Eine
-Heizkreispumpe lief ständig (Ausnahme 16.12. abends, siehe unten). Seit
+Heizkreispumpe lief ständig (Ausnahme 16.12. abends: Anlage zum Einbau der Lüftersteuerung stromlos, siehe unten). Seit
 17.12.2026 22:39 schaltet die Regelung beide Heizkreispumpen zeitweise ab:
 
 | Pumpen aus | Dauer | Anlass |
@@ -75,13 +75,14 @@ Bei einer Warmwasserladung während abgeschaltetem Heizkreis sollte nach der
 K11-Logik nur M5 laufen (~37 W). Das ist noch nicht vorgekommen; es würde M5
 erstmals einzeln messbar machen.
 
-**16.12. 21:52–23:09 gesondert:** Phase A wechselt rund 20-mal zwischen 85 und
-10 W. Jeder Wechsel fällt auf wenige Sekunden mit Verlust bzw. Rückkehr des
-eBUS-Signals zusammen (ebusd `signal` off/on, z. B. Pumpe aus 21:52:07 /
-Signal aus 21:52:25, Pumpe an 22:15:22 / Signal an 22:15:21). Die Abluft-WP
-war ab 21:49:54 aus. Das deutet auf einen stromlosen oder neu startenden
-Regler hin, nicht auf reguläres Regelverhalten. Die Ursache ist nicht geklärt.
-Während des Signalverlusts bleiben die ebus-Werte auf ihrem letzten Stand.
+**16.12. 21:52–23:09 gesondert:** Einbau der Lüftersteuerung für M17; der
+Betreiber hat dafür die Anlage mehrmals stromlos geschaltet. Phase A wechselt
+in dieser Zeit rund 20-mal zwischen 85 und 10 W, jeweils auf wenige Sekunden
+gleichzeitig mit Verlust bzw. Rückkehr des eBUS-Signals (ebusd `signal` off/on,
+z. B. Pumpe aus 21:52:07 / Signal aus 21:52:25, Pumpe an 22:15:22 / Signal an
+22:15:21). Kein Regelverhalten. Die 10 W auf Phase A blieben auch während der
+Abschaltungen bestehen; sie gehören also nicht zum abgeschalteten Teil der
+Anlage. Während des Signalverlusts bleiben die ebus-Werte auf ihrem letzten Stand.
 
 ## Zuordnung der Broadcast-Bits
 
@@ -90,7 +91,7 @@ Zeitversatz = Bitwechsel minus Leistungssprung, aus den HA-Zeitstempeln.
 | Bit | Zuordnung | Beleg |
 |---|---|---|
 | `OperatingStatus_1100.heatingCircuitPumpEnable` | **Ausgang 6, Heizkreispumpe M4.1 oder M4.2** | Folgt allen 8 Abschalt-/Einschaltvorgängen seit 17.12. Ein: +7 … +70 s, aus: +3 … +56 s; einmal −31 s (18.12. 08:56:53, gleichzeitig Ende der Abluft-WP). |
-| `OperatingStatus_1100.dhwLoadingStatus` | **Speicherladung einschließlich Pumpennachlauf, M5 (+ M4.2)** | Start: Bit +17 / +26 s nach dem Pumpensprung. Ende: Bit +3 … +73 s nach dem Pumpenstopp (Median 48 s, 9 Fälle ohne die Störung am 16.12.), nie vorher. |
+| `OperatingStatus_1100.dhwLoadingStatus` | **Speicherladung einschließlich Pumpennachlauf, M5 (+ M4.2)** | Start: Bit +17 / +26 s nach dem Pumpensprung. Ende: Bit +3 … +73 s nach dem Pumpenstopp (Median 48 s, 9 Fälle ohne die Abschaltungen am 16.12.), nie vorher. |
 | `OperatingStatus_1101.dhwLoadingStatus` | wie oben | meist ~10 s nach dem `1100`-Bit, einmal 70 s früher (16.12. 01:29). |
 | `OperatingStatus_1100.sourcePumpEnable` | **kein eigener Verbraucher am Zähler** | 14 Flanken; meist im selben Telegramm wie `dhwLoadingStatus` bzw. `heatingCircuitPumpEnable`, deren Pumpensprung schon vorher liegt. Ohne gleichzeitige Pumpenumschaltung und ohne Verdichter (18.12. 08:59:01 aus, 09:09:42 an) ändert sich keine Phase. M3 auf Stufe III (~75 W) wäre deutlich sichtbar. |
 
@@ -114,6 +115,5 @@ B = Lüfterleistung + 0…2 W über den ganzen Stellbereich. Bei 100 % sind es
 
 1. Warmwasserladung bei `heatingCircuitPumpEnable = 0` abwarten: M5 einzeln
    messen und prüfen, ob M4.2 dann wirklich aus bleibt.
-2. Ursache der Signal- und Pumpenausfälle am 16.12. abends klären.
-3. Den Zeitversatz der Bits mit einem ebusd-Mitschnitt (Telegrammzeiten)
+2. Den Zeitversatz der Bits mit einem ebusd-Mitschnitt (Telegrammzeiten)
    statt mit HA-Empfangszeiten bestimmen.
