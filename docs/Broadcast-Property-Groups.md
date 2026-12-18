@@ -11,7 +11,7 @@ Der Heizkreis bleibt durch den Nachrichtennamen erkennbar; `operatingState` in
 | Gemeinsamer Feldname | Nachrichten und Felder | Einordnung |
 | --- | --- | --- |
 | `outsideTemperature` | `DateTimeBroadcast.outsideTemperature`, `OperatingStatus_1100.outsideTemperature`, `OperatingStatus_1101.outsideTemperature` | Außentemperatur in drei Nachrichten. |
-| `dhwLoadingStatus` | `OperatingStatus_1100.dhwLoadingStatus`, `OperatingStatus_1101.dhwLoadingStatus` | Beide Bits werden als Warmwasser-Lade-/Nachlaufstatus-Kandidat interpretiert. Kein Nachweis für tatsächlichen Pumpen- oder Verdichterlauf. |
+| `dhwLoadingStatus` | `OperatingStatus_1100.dhwLoadingStatus`, `OperatingStatus_1101.dhwLoadingStatus` | Beide Bits werden als Warmwasser-Lade-/Nachlaufstatus interpretiert. Gestützt durch die [Leistungsmessung vom 15.–18.12.2026](Pumpen-Leistungsmessung-2026-12-18.md): Das `1100`-Bit wird 17–26 s nach dem Anlauf von M5 + M4.2 gesetzt und fällt 3–73 s nach deren Nachlaufende, nie vorher; `1101` meist ~10 s später. Kein Nachweis für den Verdichterlauf. |
 | `fa2StageActive` | `OperatingStatus_1100.fa2StageActive`, `OperatingStatus_1101.fa2StageActive` | Beide mit der FA2-Stufe verglichen; Übergangssamples können abweichen, physischer Ausgang nicht bestätigt. |
 | `systemStage1Enable` | `OperatingStatus_1100.systemStage1Enable`, `OperationalData.systemStage1Enable` | In der ersten Nachricht ausdrücklich als identischer logischer Statuskandidat bezeichnet. Kein gemessener Verdichterzustand. |
 | `heatPumpFlowTemperature` | `TemperatureValues_1000.heatPumpFlowTemperature`, `TemperatureValues_1001.heatPumpFlowTemperature` | Wahrscheinliche gemeinsame TWV-Zuordnung. `10 00` ist per direktem `00-07`-Vergleich gestützt; für `10 01` fehlt der direkte Vergleich. |

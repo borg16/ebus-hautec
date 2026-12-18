@@ -1,5 +1,17 @@
 # Heizkreise, Warmwasser und Pumpensteuerung der Hautec-HWM-Anlage
 
+**Leistungsmessung vom 15.–18.12.2026:** Eine 1-s-Leistungsmessung je Phase
+bestätigt die Pumpenauswahl messtechnisch. M4.1, M4.2 und M5 liegen auf
+Phase A: M4.1 ≈ 75 W ohne Warmwasser; während der Warmwasserladung laufen
+**M5 ≈ 37 W und M4.2 ≈ 75 W gemeinsam**, umgeschaltet in einem Sprung.
+**M4.2 läuft während der gesamten Ladung**, auch ohne laufenden Verdichter und
+im ~3-min-Nachlauf nach dem Ende der Abluft-WP. Sie schaltet nicht mit der
+Erdwärmepumpe. `OperatingStatus_1100.heatingCircuitPumpEnable` folgt Ausgang 6
+(M4.1/M4.2); seit 17.12.2026 schaltet die Regelung den Heizkreis zeitweise ganz
+ab. `dhwLoadingStatus` umfasst den Pumpennachlauf. `sourcePumpEnable` zeigt
+keinen eigenen Verbraucher. Details in der
+[Auswertung der Pumpenschaltung](Pumpen-Leistungsmessung-2026-12-18.md).
+
 **Vor-Ort-Klärung vom 03.10.2026 zu TEM 7/8:** Der Betreiber bestätigt nach
 Prüfung, dass die geschalteten Ausgänge 7 und 8 nicht beschaltet sind. Lediglich
 der N-Anschluss des Anschlussblocks 8 wird verwendet. Der zuvor anhand des
@@ -298,6 +310,12 @@ sie ist keine gemessene Wahrheitstabelle der Firmware:
 | Raumheizung, Abluft reicht | Abluft-Wärmepumpe | M4.1 |
 | Raumheizung, zusätzliche Leistung erforderlich | Abluft- und Erdwärmepumpe | M4.1 |
 | Warmwasser und Raumheizung gleichzeitig | Abluft für Speicher, Erdwärme für Raumheizung | M5 und M4.2 |
+
+**Messung 15.–18.12.2026:** Bei aktivem Ausgang 6 liefen während jeder
+Warmwasserladung M5 und M4.2 gemeinsam, unabhängig davon, ob die Erdwärmepumpe
+lief. Die Zeile „Nur Warmwasser → M5“ gilt danach nur bei abgeschaltetem
+Ausgang 6; dieser Fall wurde noch nicht gemessen. Siehe
+[Auswertung der Pumpenschaltung](Pumpen-Leistungsmessung-2026-12-18.md).
 
 Nachlauf, Sperren, Kühlbetrieb und Schutzfunktionen sind damit nicht beschrieben.
 
