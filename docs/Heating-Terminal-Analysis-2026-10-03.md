@@ -4,6 +4,8 @@ Stand: 03.10.2026. Offline-Auswertung der vorhandenen Unterlagen und der elf
 damals vorliegenden `ebusd*.log` (ohne den später ergänzten Versuch `test1`).
 Nachtrag: [Auswertung von test1](Heating-Test-2026-10-03-test1.md), insbesondere
 zum Standschutzimpuls trotz HK2-Standby, zur offenen KT15-Nachlaufzeit und zu M17.
+Nachtrag 20.12.2026: [ND/HD-Eingänge als Pressostatketten](#ndhd-eingänge-pressostatketten-je-wärmepumpe),
+abgelesen aus der [Neuzeichnung des Schaltplans](../input/steuerschaltplan_neu.png).
 Keine Einstellungen geändert, keine Buszugriffe ausgeführt.
 Die Zusatzheizung ist ausgeklammert. Die Aussagen zur Verdrahtung beschreiben den
 Plan, den der Betreiber weiterhin als Abbild der Anlage zugrunde legt.
@@ -38,7 +40,8 @@ synchrone elektrische Messung als physischer Klemmenzustand bestätigt.
 
 ## Elektrische Funktionsketten
 
-Grundlagen: [Steuerschaltplan](../input/steuerschaltplan.png),
+Grundlagen: [Steuerschaltplan](../input/steuerschaltplan.png)
+([Neuzeichnung](../input/steuerschaltplan_neu.png)),
 [Reglerfoto](../input/tem_se_6000_wpc.png),
 [Legende](../input/schaltplan_legende1.jpg),
 [Hydraulik](../input/hydraulik.png), [Pumpenanordnung](../input/pumpenanordnung.png).
@@ -51,7 +54,9 @@ Grundlagen: [Steuerschaltplan](../input/steuerschaltplan.png),
 | **K3** | Laut Legende Kompressorschütz WP2. Sein Arbeitskontakt 13–14 schaltet zusätzlich M3 aus der geschalteten Netzversorgung. |
 | **Verdichter 1**, Kontakt 23–24 | Ausgang 24 führt über den K4-Öffner und die K7-Verriegelung zum Kompressorschütz K1. Ein geschlossener Reglerkontakt allein garantiert deshalb keinen Verdichterlauf. |
 | **M17**, HWAL-Lüfter | Liegt hinter dem K1-Arbeitskontakt 31–34; dessen Einspeisung kommt von TEM 3, „Quellenpumpe / Ventilator“. Lüfterversorgung setzt sowohl diesen Ausgang als auch den geschlossenen K1-Kontakt voraus. |
-| **M3**, Wärmequellenpumpe | Wird im dargestellten Zweig vom K3-Kontakt 13–14 geschaltet. Sie hängt hier nicht unmittelbar am TEM-Ausgang „Quellenpumpe“. |
+| **M3**, Wärmequellenpumpe | Wird im dargestellten Zweig vom K3-Kontakt 13–14 geschaltet. Sie hängt hier nicht unmittelbar am TEM-Ausgang „Quellenpumpe“. Funktional die Solepumpe von WP2/HCS; die allgemeine Legende nennt M3 „Wärmequellenpumpe WP1“ (WP2 wäre M8), der Plan nummeriert hier nach Bauteilart. |
+| **ND**, TEM 20 | 230-V-Eingang. Gespeist von der L-Schiene über die Pressostate P3 und P1 der Spalte „HWAL“. Derselbe Knoten versorgt TEM 23 und die K7-Spule. |
+| **HD**, TEM 22 | 230-V-Eingang. Gespeist von der L-Schiene über die Pressostate P4 und P2 der Spalte „HCS/W“. Derselbe Knoten versorgt TEM 25. |
 | **Heizkreispumpe 1**, TEM 6 | Gemeinsame Einspeisung für M4.1 und M4.2 über die Kontakte von K11. |
 | **K11** | Abgefallen: M4.1 über 41–42. Angezogen: M4.2 über 21–24. Beide benötigen zusätzlich Ausgang 6. |
 | **WW ein / Ladep.**, TEM 13 | Schaltet M5, die Speicherladepumpe. |
@@ -78,6 +83,11 @@ flowchart LR
   U -->|abgefallen| M41["M4.1: über HWAL"]
   U -->|angezogen| M42["M4.2: HWAL umgehen"]
   WW["TEM 13 WW ein / Ladep."] --> M5["M5 Speicherladepumpe"]
+  PH["P3 + P1: HWAL-Pressostate"] --> N20["TEM 20 „ND“"]
+  PH -->|über TEM 23| V
+  PH -->|K7-Spule| R
+  PS["P4 + P2: HCS-Pressostate"] --> N22["TEM 22 „HD“"]
+  PS -->|über TEM 25| W
   S["TEM 11 separate WW-WP"] --> K11["K11-Spule"]
   K11 -.-> U
 ```
@@ -103,6 +113,61 @@ kürzeren Pausen kann KT15 die Impulsfolge in eine anhaltende Ansteuerung umsetz
 Das erklärt eine plausible zweifache Freigabe:
 übergeordnete Wärmeerzeuger-/Stufenfreigabe an 26 UND zeitlich gehaltene
 HK2-Auf-Anforderung. Die genaue Regelgleichung vor diesen Ausgängen ist offen.
+
+### ND/HD-Eingänge: Pressostatketten je Wärmepumpe
+
+Am Regler sind TEM 20 mit „ND“ (Niederdruck) und TEM 22 mit „HD“ (Hochdruck)
+beschriftet. Nach dem Plan überwacht aber keiner der beiden Eingänge einen
+einzelnen Druck. Jeder Eingang liegt hinter einer Reihenschaltung aus einem
+Niederdruck- und einem Hochdruckpressostat derselben Wärmepumpe:
+
+| TEM-Eingang | Kette von der L-Schiene | Legende | Am selben Knoten |
+|---|---|---|---|
+| **20 „ND“** | P3 → P1 (Spalte „HWAL“) | P1 Niederdruck WP1, P3 Hochdruck WP1 | TEM 23 (Kontakt „Verdichter 1“), K7-Spule |
+| **22 „HD“** | P4 → P2 (Spalte „HCS/W“) | P2 Niederdruck WP2, P4 Hochdruck WP2 | TEM 25 (Kontakt „WEZ 1–2“) |
+
+Die kleinen ND/HD-Aufdrucke an den Pressostatsymbolen sind im Original nicht
+lesbar. Die Zuordnung folgt der Legende und passt zu den Spaltenbeschriftungen.
+
+Die Ketten wirken doppelt:
+
+- **Meldung an den Regler:** TEM 20 meldet „HWAL-Kette geschlossen“, TEM 22
+  meldet „HCS-Kette geschlossen“. Eine Regleranzeige „Niederdruckstörung“
+  kann also auch vom Hochdruckpressostat der Abluft-WP stammen, eine
+  „Hochdruckstörung“ von jedem der beiden Sole-Pressostate.
+- **Freigabe ohne Regler:** Die HWAL-Kette speist den gemeinsamen Anschluss 23
+  des Reglerkontakts „Verdichter 1“ und die Spule von K7. Ausgang 24 → K4-Öffner
+  → K7-Schließer → K1 führt also nur Spannung, solange P1 und P3 geschlossen
+  sind. Die HCS-Kette speist den gemeinsamen Anschluss 25 von „WEZ 1–2“. Damit
+  hängen TEM 26, die KT15-Versorgung, der KT15-Kontakt und K3 an P2 und P4.
+  Öffnet ein Pressostat, fällt der zugehörige Verdichterzweig sofort ab.
+  „Hilfsschütz Verriegelung WP1/WP2“ (K7) bedeutet in dieser Schaltung:
+  K1 kann nur bei geschlossener HWAL-Kette anziehen.
+
+Parameter **15-46 „Verzögerung Niederdruck“** ist laut STE-Hilfetext die Zeit,
+die eine Störung des Niederdruckpressostaten anliegen muss, bevor sie ausgelöst
+und angezeigt wird. Der STE-Katalog speichert 10 s; in allen vorhandenen
+Einstellungslisten steht **250 s**, das Maximum. Nach dieser Verdrahtung
+verzögert der Parameter nur die Meldung an TEM 20, nicht das Abschalten des
+HWAL-Verdichters, das die Kette selbst bewirkt. Ein Parameter für eine
+Hochdruckverzögerung ist im STE-Katalog nicht enthalten. 15-48
+„Verzögerung Druckdifferenzeingang“ gehört laut Hilfetext zur
+Differenzdruck-Abtauung, nicht zu diesen Eingängen.
+
+Die Legende kennt zusätzlich H2 „Hochdruckstörmeldung“ und H3
+„Niederdruckstörmeldung“, aber nur für vierstufige Anlagen. Auch bei Hautec
+sind ND/HD also eher Namen von Störmeldekanälen als eine feste Zuordnung zu
+einem Pressostattyp. Bei dieser Anlage mit zwei Wärmepumpen lassen sich die
+Eingänge sinnvoll als „Pressostate WP1/HWAL“ und „Pressostate WP2/HCS“ lesen.
+
+Zum Vergleich die übrigen Sicherheitseingänge: TEM 17 (WQ Druck/Strömung) und
+TEM 19 (Motorschutz) sind im Plan fest auf die L-Schiene gebrückt und melden
+damit immer „in Ordnung“. TEM 18 (STB) liegt hinter S4, dem
+Sicherheitstemperaturbegrenzer im Heizstab.
+
+Offen: Eine eBUS-Meldung für TEM 20 oder 22 ist noch nicht identifiziert. Ob
+nach der Kühlnachrüstung weitere Pressostate in den Ketten liegen, zum Beispiel
+P9 oder P11 (Niederdruck Heizen/Kühlen), zeigt der Plan nicht.
 
 ## Heizbetrieb und Warmwasser
 
@@ -284,6 +349,7 @@ früheren Mitschnitten um mehrere Minuten ab.
 | TEM 15, FB2-Auf-Anzeige, Flag5 und 01-21 HK2 | Meldet das Bit den elektrischen Auf-Ausgang, und wie lang sind die realen Impulse? |
 | TEM 6, K11, M4.1/M4.2, Running sowie 01-20 HK1/HK2 | Welche interne HK-Funktion schaltet die gemeinsame Pumpenklemme? Passt der 15-min-Nachlauf? Die Nichtnutzung der geschalteten Ausgänge 7/8 ist bereits vor Ort geklärt. |
 | TEM 11 und 13 getrennt, K11, M5 und beide Warmwasserbits | Ladepumpe, hydraulische Pumpenumschaltung, Anforderung und Nachlauf auseinanderhalten |
+| TEM 20 und 22 gegen N, dazu TEM 23 und 25, bei stehenden und laufenden Verdichtern | Liegen beide Pressostatketten im Normalbetrieb geschlossen an? Gehört TEM 20 zur HWAL und TEM 22 zur HCS? Eine Prüfung durch Öffnen eines Pressostaten schaltet den zugehörigen Verdichterzweig ab und gehört zur Elektrofachkraft. |
 | TEM 3, K1, M17 sowie K3/M3 | Quellenfreigabe und realen Lüfter-/Quellenpumpenlauf unterscheiden; etwaige Abweichung von der Planverdrahtung erkennen |
 
 Spannungs- und Kontaktmessungen an diesen 230-V-Zweigen gehören in die Hände
