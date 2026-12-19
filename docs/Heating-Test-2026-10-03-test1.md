@@ -243,13 +243,19 @@ wird hier nicht weiter untersucht und dieses Bit nicht als M17-Bit umgedeutet.
 
 ## Konsequenzen für M17 und die Ein-Heizkreis-These
 
-Nach Schaltplan erhält M17 Strom über **TEM 3 UND K1-Kontakt 31–34**. K1 hängt
-seinerseits an TEM 24 und der K4/K7-Freigabekette. `uwp` beziehungsweise Bit 3
-bildet allenfalls einen Teil dieser Kette ab. Dass es während FA1-Stufe 0
-weiter 1 bleibt, liefert keine Grundlage für einen allein daraus abgeleiteten M17-Status.
-Auch `Bit1 && Bit3` bleibt nur ein Kandidat für eine logische Freigabe.
-Es bestätigt weder K1-Stellung noch Lüfterstrom und ist durch zeitversetzte
-Broadcasts zusätzlich unscharf. Ein validierter M17-Schreibbefehl wurde nicht gefunden.
+Nach Schaltplan erhält M17 Strom über den **K1-Wechsler 41/44**: Anschluss 41
+liegt an der L-Versorgung von X6:4, der Schließer 44 führt über X6:9 zu M17.
+TEM 3 „Quellenpumpe / Ventilator“ ist im Plan nicht beschaltet. M17 läuft damit
+genau dann, wenn K1 angezogen ist. K1 hängt seinerseits an TEM 24 und der
+K4/K7-Freigabekette; deren Einspeisung über TEM 23 und die K7-Spule kommt aus
+der HWAL-Pressostatkette (siehe
+[Terminal-Analyse](Heating-Terminal-Analysis-2026-10-03.md#ndhd-eingänge-pressostatketten-je-wärmepumpe)).
+`uwp` beziehungsweise Bit 3 liegt nach dem Plan nicht in diesem Pfad. Dass es
+während FA1-Stufe 0 weiter 1 bleibt, sagt deshalb nichts über M17 aus.
+Nächster Kandidat ist Bit 1 als mutmaßliche Meldung von TEM 24. Es bildet aber
+nur den Reglerbefehl ab, nicht die nachgelagerte Sperre durch K4, K7 oder die
+Pressostate. Es bestätigt weder K1-Stellung noch Lüfterstrom und ist durch
+zeitversetzte Broadcasts zusätzlich unscharf. Ein validierter M17-Schreibbefehl wurde nicht gefunden.
 
 Der Versuch stützt den Bedarf für **zwei Reglerfunktionen im vorhandenen
 Schaltplan**: HK1 kann Wärme anfordern, während HK2-Standby die regelmäßig
@@ -264,7 +270,7 @@ mit deaktiviertem HK2-Kreis-Typ wurde nicht durchgeführt.
 
 1. **M17:** synchron zu `05 03` und `11 00` den Lüfterstrom beziehungsweise
    einen geeigneten Betriebs-/Drehzahlkontakt erfassen; zusätzlich die Zustände
-   TEM 3 und K1 31–34. So lassen sich Freigabe, tatsächliche Versorgung und
+   TEM 24 und K1 41/44. So lassen sich Freigabe, tatsächliche Versorgung und
    Motorbetrieb auseinanderhalten. Elektrische Messungen an Netzspannung
    gehören in fachkundige Hände.
 2. **KT15/Mittagslauf:** tatsächliche Funktion und Zeiteinstellung ablesen und

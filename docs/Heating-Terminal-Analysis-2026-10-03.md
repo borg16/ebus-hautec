@@ -53,7 +53,7 @@ Grundlagen: [Steuerschaltplan](../input/steuerschaltplan.png)
 | **KT15** | Sein Kontakt 15–18 schaltet die Spule von K3. Kontaktzahlen am Zeitrelais und TEM-Klemmennummern sind zu unterscheiden. |
 | **K3** | Laut Legende Kompressorschütz WP2. Sein Arbeitskontakt 13–14 schaltet zusätzlich M3 aus der geschalteten Netzversorgung. |
 | **Verdichter 1**, Kontakt 23–24 | Ausgang 24 führt über den K4-Öffner und die K7-Verriegelung zum Kompressorschütz K1. Ein geschlossener Reglerkontakt allein garantiert deshalb keinen Verdichterlauf. |
-| **M17**, HWAL-Lüfter | Liegt hinter dem K1-Arbeitskontakt 31–34; dessen Einspeisung kommt von TEM 3, „Quellenpumpe / Ventilator“. Lüfterversorgung setzt sowohl diesen Ausgang als auch den geschlossenen K1-Kontakt voraus. |
+| **M17**, HWAL-Lüfter | Hängt am K1-Wechsler 41/42/44. Der gemeinsame Anschluss 41 liegt an der L-Versorgung von X6:4, der Schließer 44 führt über X6:9 zur Phase von M17, der Öffner 42 ist unbeschaltet. M17 läuft damit, sobald K1 angezogen ist. TEM 3 „Quellenpumpe / Ventilator“ ist im Plan nicht beschaltet. |
 | **M3**, Wärmequellenpumpe | Wird im dargestellten Zweig vom K3-Kontakt 13–14 geschaltet. Sie hängt hier nicht unmittelbar am TEM-Ausgang „Quellenpumpe“. Funktional die Solepumpe von WP2/HCS; die allgemeine Legende nennt M3 „Wärmequellenpumpe WP1“ (WP2 wäre M8), der Plan nummeriert hier nach Bauteilart. |
 | **ND**, TEM 20 | 230-V-Eingang. Gespeist von der L-Schiene über die Pressostate P3 und P1 der Spalte „HWAL“. Derselbe Knoten versorgt TEM 23 und die K7-Spule. |
 | **HD**, TEM 22 | 230-V-Eingang. Gespeist von der L-Schiene über die Pressostate P4 und P2 der Spalte „HCS/W“. Derselbe Knoten versorgt TEM 25. |
@@ -76,9 +76,9 @@ flowchart LR
   K3 -->|Kontakt 13–14| M3["M3 Quellenpumpe"]
   V["Verdichter 1 / TEM 24"] --> R["K4 / K7 Freigabekette"]
   R --> K1["K1: Abluftverdichterzweig"]
-  Q["TEM 3 Quellenpumpe / Ventilator"] --> F["K1-Kontakt 31–34"]
+  L4["L von X6:4"] --> F["K1-Wechsler 41 → 44"]
   K1 -.-> F
-  F --> M17["M17 HWAL-Lüfter"]
+  F -->|X6:9| M17["M17 HWAL-Lüfter"]
   P["TEM 6 Heizkreispumpe 1"] --> U["K11 Pumpenauswahl"]
   U -->|abgefallen| M41["M4.1: über HWAL"]
   U -->|angezogen| M42["M4.2: HWAL umgehen"]
@@ -350,7 +350,7 @@ früheren Mitschnitten um mehrere Minuten ab.
 | TEM 6, K11, M4.1/M4.2, Running sowie 01-20 HK1/HK2 | Welche interne HK-Funktion schaltet die gemeinsame Pumpenklemme? Passt der 15-min-Nachlauf? Die Nichtnutzung der geschalteten Ausgänge 7/8 ist bereits vor Ort geklärt. |
 | TEM 11 und 13 getrennt, K11, M5 und beide Warmwasserbits | Ladepumpe, hydraulische Pumpenumschaltung, Anforderung und Nachlauf auseinanderhalten |
 | TEM 20 und 22 gegen N, dazu TEM 23 und 25, bei stehenden und laufenden Verdichtern | Liegen beide Pressostatketten im Normalbetrieb geschlossen an? Gehört TEM 20 zur HWAL und TEM 22 zur HCS? Eine Prüfung durch Öffnen eines Pressostaten schaltet den zugehörigen Verdichterzweig ab und gehört zur Elektrofachkraft. |
-| TEM 3, K1, M17 sowie K3/M3 | Quellenfreigabe und realen Lüfter-/Quellenpumpenlauf unterscheiden; etwaige Abweichung von der Planverdrahtung erkennen |
+| K1 (41/44), M17 sowie K3/M3; zusätzlich TEM 3 | Lüfter- und Quellenpumpenlauf mit K1 bzw. K3 abgleichen; prüfen, ob TEM 3 entgegen dem Plan doch beschaltet ist |
 
 Spannungs- und Kontaktmessungen an diesen 230-V-Zweigen gehören in die Hände
 einer Elektrofachkraft. Für erste Vergleiche genügen zugängliche Anzeigen,
