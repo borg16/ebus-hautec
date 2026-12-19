@@ -120,7 +120,7 @@ def value_model(ident, data):
     if typ in (1, 0xC1):
         return "RohgrenzenAntwort<ByteMitVorzeichen>", "SCH plus ein Byte Padding; kein vorzeichenbehaftetes 16-Bit-Wort"
     if typ == 2 and unit == 0:
-        return "RohgrenzenAntwort<Schalter>", "UIN: 0=Aus, 1=Ein"
+        return "RohgrenzenAntwort<Schalter>", "UIN: 0=off, 1=on"
     if typ in (0, 4, 9):
         return "RohgrenzenAntwort<UIN>", "UIN; Auswahl/Integer, Grenzen als Rohbytes (Typ 09: Masken möglich)"
     return "Sonderantwort", "unbekannte Spezialkodierung; sechs Byte Nutzdaten vollständig roh"
@@ -362,7 +362,7 @@ model Antwortkopf {
 /** Minuten innerhalb einer Woche; nicht als 24-Stunden-Uhrzeit dekodieren. */
 @unit("min") scalar Wochenminuten extends UIN;
 
-enum Values_Schalter { Aus: 0, Ein: 1 }
+enum Values_Schalter { off: 0, on: 1 }
 @values(Values_Schalter) scalar Schalter extends UIN;
 
 model ByteMitVorzeichen {

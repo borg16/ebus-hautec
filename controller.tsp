@@ -50,7 +50,7 @@ model Antwortkopf {
 /** Minuten innerhalb einer Woche; nicht als 24-Stunden-Uhrzeit dekodieren. */
 @unit("min") scalar Wochenminuten extends UIN;
 
-enum Values_Schalter { Aus: 0, Ein: 1 }
+enum Values_Schalter { off: 0, on: 1 }
 @values(Values_Schalter) scalar Schalter extends UIN;
 
 model ByteMitVorzeichen {
@@ -737,13 +737,13 @@ namespace _15 {
   // Unconfirmed heating-pump on/off candidate; compare OperatingStatus_1100.heatingCircuitPumpEnable and TEM 6.
   // Per schematic TEM 6 feeds M4.1/M4.2 through K11, not M17. No electrical
   // mapping or direct actuator-write semantics established by this parameter.
-  /** 01-20: TEM 01-20; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:144; input/complete.log:5453. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-20: TEM 01-20; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:144; input/complete.log:5453. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x00)
   model P01_20_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-20: TEM 01-20; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:144; input/complete.log:5453. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 01-20: TEM 01-20; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:144; input/complete.log:5453. Namensquelle: unbekannt. UIN: 0=off, 1=on.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0x21, 0x00)
@@ -754,13 +754,13 @@ namespace _15 {
   // Unconfirmed HK2 pump-status candidate; not a measured M4.2 state.
   // Operator verified switched TEM 8 is unused; only its N connection is used.
   // M4.2 is selected by K11 from TEM 6 in the schematic, not by TEM 8.
-  /** 01-20: TEM 01-20; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:160; input/complete.log:7267. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-20: TEM 01-20; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:160; input/complete.log:7267. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x80, 0x10, 0x00)
   model P01_20_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-20: TEM 01-20; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:160; input/complete.log:7267. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 01-20: TEM 01-20; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:160; input/complete.log:7267. Namensquelle: unbekannt. UIN: 0=off, 1=on.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0x21, 0x80, 0x10, 0x00)
@@ -797,13 +797,13 @@ namespace _15 {
 
   // Unassigned on/off value retained for output-state comparisons.
   // No evidence yet for a specific pump, TEM terminal or M17 control function.
-  /** 01-22: TEM 01-22; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:146; input/complete.log:5498. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-22: TEM 01-22; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:146; input/complete.log:5498. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x02)
   model P01_22_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-22: TEM 01-22; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:146; input/complete.log:5498. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 01-22: TEM 01-22; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:146; input/complete.log:5498. Namensquelle: unbekannt. UIN: 0=off, 1=on.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0x21, 0x02)
@@ -813,19 +813,19 @@ namespace _15 {
 
   // Unassigned on/off value retained for output-state comparisons.
   // No evidence yet for a specific pump, TEM terminal or M17 control function.
-  /** 01-22: TEM 01-22; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:162. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-22: TEM 01-22; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:162. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x82, 0x10, 0x00)
   model P01_22_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-40: TEM 01-40; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:147; input/complete.log:5499. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-40: TEM 01-40; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:147; input/complete.log:5499. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x03)
   model P01_40_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-40: TEM 01-40; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:147; input/complete.log:5499. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 01-40: TEM 01-40; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:147; input/complete.log:5499. Namensquelle: unbekannt. UIN: 0=off, 1=on.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0x21, 0x03)
@@ -833,19 +833,19 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 01-40: TEM 01-40; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:163. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-40: TEM 01-40; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:163. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x83, 0x10, 0x00)
   model P01_40_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-53: TEM 01-53; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:148; input/complete.log:5513. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-53: TEM 01-53; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:148; input/complete.log:5513. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x04)
   model P01_53_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-53: TEM 01-53; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:148; input/complete.log:5513. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 01-53: TEM 01-53; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:148; input/complete.log:5513. Namensquelle: unbekannt. UIN: 0=off, 1=on.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0x21, 0x04)
@@ -853,19 +853,19 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 01-53: TEM 01-53; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:164. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-53: TEM 01-53; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:164. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x84, 0x10, 0x00)
   model P01_53_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-54: TEM 01-54; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:149; input/complete.log:5527. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-54: TEM 01-54; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:149; input/complete.log:5527. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x05)
   model P01_54_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-54: TEM 01-54; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:149; input/complete.log:5527. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 01-54: TEM 01-54; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:149; input/complete.log:5527. Namensquelle: unbekannt. UIN: 0=off, 1=on.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0x21, 0x05)
@@ -873,19 +873,19 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 01-54: TEM 01-54; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:165. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-54: TEM 01-54; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:165. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x85, 0x10, 0x00)
   model P01_54_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-63: TEM 01-63; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:150; input/complete.log:5539. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-63: TEM 01-63; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:150; input/complete.log:5539. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x06)
   model P01_63_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-63: TEM 01-63; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:150; input/complete.log:5539. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 01-63: TEM 01-63; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:150; input/complete.log:5539. Namensquelle: unbekannt. UIN: 0=off, 1=on.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0x21, 0x06)
@@ -893,43 +893,43 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 01-63: TEM 01-63; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:166. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-63: TEM 01-63; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:166. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x86, 0x10, 0x00)
   model P01_63_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-64: TEM 01-64; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:151. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-64: TEM 01-64; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:151. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x07)
   model P01_64_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-64: TEM 01-64; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:167. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-64: TEM 01-64; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:167. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x87, 0x10, 0x00)
   model P01_64_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-65: TEM 01-65; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:152. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-65: TEM 01-65; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:152. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x08)
   model P01_65_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-65: TEM 01-65; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:168. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-65: TEM 01-65; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:168. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x88, 0x10, 0x00)
   model P01_65_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-66: TEM 01-66; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:153. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-66: TEM 01-66; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:153. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x09)
   model P01_66_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-66: TEM 01-66; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:169. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-66: TEM 01-66; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:169. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x89, 0x10, 0x00)
   model P01_66_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
@@ -947,49 +947,49 @@ namespace _15 {
     antwort: RohgrenzenAntwort<UIN>;
   }
 
-  /** 01-77: TEM 01-77; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:155. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-77: TEM 01-77; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:155. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x0b)
   model P01_77_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-77: TEM 01-77; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:171. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-77: TEM 01-77; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:171. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x8b, 0x10, 0x00)
   model P01_77_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-78: TEM 01-78; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:156. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-78: TEM 01-78; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:156. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x0c)
   model P01_78_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-78: TEM 01-78; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:172. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-78: TEM 01-78; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:172. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x8c, 0x10, 0x00)
   model P01_78_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-82: TEM 01-82; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:157. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-82: TEM 01-82; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:157. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x0d)
   model P01_82_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-82: TEM 01-82; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:173. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-82: TEM 01-82; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:173. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x8d, 0x10, 0x00)
   model P01_82_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-94: TEM 01-94; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:158. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-94: TEM 01-94; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:158. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x0e)
   model P01_94_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-94: TEM 01-94; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:174. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-94: TEM 01-94; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:174. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x8e, 0x10, 0x00)
   model P01_94_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
@@ -1035,13 +1035,13 @@ namespace _15 {
     antwort: RohgrenzenAntwort<ByteMitVorzeichen>;
   }
 
-  /** 01-99: TEM 01-99; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:159; input/complete.log:5608. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-99: TEM 01-99; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:159; input/complete.log:5608. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x0f)
   model P01_99_HK1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-99: TEM 01-99; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:159; input/complete.log:5608. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 01-99: TEM 01-99; Bezeichnung nicht im STE-Katalog. Kontext: HK1. commands.txt:159; input/complete.log:5608. Namensquelle: unbekannt. UIN: 0=off, 1=on.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0x21, 0x0f)
@@ -1049,13 +1049,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 01-99: TEM 01-99; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:175; input/complete.log:7269. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  */
+  /** 01-99: TEM 01-99; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:175; input/complete.log:7269. Namensquelle: unbekannt. UIN: 0=off, 1=on.  */
   @id(0x06, 0x21, 0x21, 0x8f, 0x10, 0x00)
   model P01_99_HK2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 01-99: TEM 01-99; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:175; input/complete.log:7269. Namensquelle: unbekannt. UIN: 0=Aus, 1=Ein.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 01-99: TEM 01-99; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:175; input/complete.log:7269. Namensquelle: unbekannt. UIN: 0=off, 1=on.  Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0x21, 0x8f, 0x10, 0x00)
@@ -1837,13 +1837,13 @@ namespace _15 {
     wert: UIN;
   }
 
-  /** 04-00: Fühlerkonfiguration speichern. Kontext: Global. commands.txt:337; input/complete.log:2554. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 59: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 0.0. Sind alle benötigten Fühler angeschlossen muss der Einsteller auf "on" gesetzt werden. Damit wird die Anlagenkonfiguration  gespeichert und es werden Fehler generiert, sollte ein Fühlerwert nicht im definierten Bereich sein. */
+  /** 04-00: Fühlerkonfiguration speichern. Kontext: Global. commands.txt:337; input/complete.log:2554. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 59: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 0.0. Sind alle benötigten Fühler angeschlossen muss der Einsteller auf "on" gesetzt werden. Damit wird die Anlagenkonfiguration  gespeichert und es werden Fehler generiert, sollte ein Fühlerwert nicht im definierten Bereich sein. */
   @id(0x06, 0x21, 0xa4, 0x00)
   model P04_00 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 04-00: Fühlerkonfiguration speichern. Kontext: Global. commands.txt:337; input/complete.log:2554. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 59: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 0.0. Sind alle benötigten Fühler angeschlossen muss der Einsteller auf "on" gesetzt werden. Damit wird die Anlagenkonfiguration  gespeichert und es werden Fehler generiert, sollte ein Fühlerwert nicht im definierten Bereich sein. Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 04-00: Fühlerkonfiguration speichern. Kontext: Global. commands.txt:337; input/complete.log:2554. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 59: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 0.0. Sind alle benötigten Fühler angeschlossen muss der Einsteller auf "on" gesetzt werden. Damit wird die Anlagenkonfiguration  gespeichert und es werden Fehler generiert, sollte ein Fühlerwert nicht im definierten Bereich sein. Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xa4, 0x00)
@@ -2033,13 +2033,13 @@ namespace _15 {
     wert: UIN;
   }
 
-  /** 04-30: Multifunktionsausgang 1. Kontext: Global. commands.txt:341; input/complete.log:2570. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 63: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 1.0. Heizkreispumpe 1  0 = Normale Funktion          1 = Heizkreipumpe läuft zusätzlich wenn Wärmeerzeugerpumpe läuft */
+  /** 04-30: Multifunktionsausgang 1. Kontext: Global. commands.txt:341; input/complete.log:2570. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 63: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 1.0. Heizkreispumpe 1  0 = Normale Funktion          1 = Heizkreipumpe läuft zusätzlich wenn Wärmeerzeugerpumpe läuft */
   @id(0x06, 0x21, 0xa4, 0x04)
   model P04_30 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 04-30: Multifunktionsausgang 1. Kontext: Global. commands.txt:341; input/complete.log:2570. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 63: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 1.0. Heizkreispumpe 1  0 = Normale Funktion          1 = Heizkreipumpe läuft zusätzlich wenn Wärmeerzeugerpumpe läuft Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 04-30: Multifunktionsausgang 1. Kontext: Global. commands.txt:341; input/complete.log:2570. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 63: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 1.0. Heizkreispumpe 1  0 = Normale Funktion          1 = Heizkreipumpe läuft zusätzlich wenn Wärmeerzeugerpumpe läuft Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xa4, 0x04)
@@ -2047,13 +2047,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 04-31: Multifunktionsausgang 2. Kontext: Global. commands.txt:342; input/complete.log:2574. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 64: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 0.0. Heizkreispumpe 2  0 = Normale Funktion          1 = Heizkreipumpe läuft zusätzlich wenn Wärmeerzeugerpumpe läuft */
+  /** 04-31: Multifunktionsausgang 2. Kontext: Global. commands.txt:342; input/complete.log:2574. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 64: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 0.0. Heizkreispumpe 2  0 = Normale Funktion          1 = Heizkreipumpe läuft zusätzlich wenn Wärmeerzeugerpumpe läuft */
   @id(0x06, 0x21, 0xa4, 0x05)
   model P04_31 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 04-31: Multifunktionsausgang 2. Kontext: Global. commands.txt:342; input/complete.log:2574. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 64: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 0.0. Heizkreispumpe 2  0 = Normale Funktion          1 = Heizkreipumpe läuft zusätzlich wenn Wärmeerzeugerpumpe läuft Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 04-31: Multifunktionsausgang 2. Kontext: Global. commands.txt:342; input/complete.log:2574. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 64: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 0.0. Heizkreispumpe 2  0 = Normale Funktion          1 = Heizkreipumpe läuft zusätzlich wenn Wärmeerzeugerpumpe läuft Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xa4, 0x05)
@@ -2061,13 +2061,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 04-36: eBUS Speisung Abschaltung. Kontext: Global. commands.txt:343; input/complete.log:2576. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 65: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 1.0. eBUS Speisung:  0 = abgeschaltet          1 = eBUS Speisung 50 mA aktiv */
+  /** 04-36: eBUS Speisung Abschaltung. Kontext: Global. commands.txt:343; input/complete.log:2576. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 65: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 1.0. eBUS Speisung:  0 = abgeschaltet          1 = eBUS Speisung 50 mA aktiv */
   @id(0x06, 0x21, 0xa4, 0x06)
   model P04_36 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 04-36: eBUS Speisung Abschaltung. Kontext: Global. commands.txt:343; input/complete.log:2576. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 65: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 1.0. eBUS Speisung:  0 = abgeschaltet          1 = eBUS Speisung 50 mA aktiv Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 04-36: eBUS Speisung Abschaltung. Kontext: Global. commands.txt:343; input/complete.log:2576. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 65: Einstellebene 4, Globale Einstellungen Grenzen 0.0..1.0, gespeichert 1.0. eBUS Speisung:  0 = abgeschaltet          1 = eBUS Speisung 50 mA aktiv Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xa4, 0x06)
@@ -2257,13 +2257,13 @@ namespace _15 {
     wert: UIN;
   }
 
-  /** 05-06: Zirkulationspumpe aktiv. Kontext: Global. commands.txt:351; input/complete.log:2613. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 78: Einstellebene 5, Brauchwasserbereitung Grenzen 0.0..1.0, gespeichert 1.0. 0 = Funktion nicht aktiv  1 = Zirkulationspumpe aktiv gemäss eingestelltem Automatikprogramm */
+  /** 05-06: Zirkulationspumpe aktiv. Kontext: Global. commands.txt:351; input/complete.log:2613. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 78: Einstellebene 5, Brauchwasserbereitung Grenzen 0.0..1.0, gespeichert 1.0. 0 = Funktion nicht aktiv  1 = Zirkulationspumpe aktiv gemäss eingestelltem Automatikprogramm */
   @id(0x06, 0x21, 0xa5, 0x06)
   model P05_06 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 05-06: Zirkulationspumpe aktiv. Kontext: Global. commands.txt:351; input/complete.log:2613. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 78: Einstellebene 5, Brauchwasserbereitung Grenzen 0.0..1.0, gespeichert 1.0. 0 = Funktion nicht aktiv  1 = Zirkulationspumpe aktiv gemäss eingestelltem Automatikprogramm Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 05-06: Zirkulationspumpe aktiv. Kontext: Global. commands.txt:351; input/complete.log:2613. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 78: Einstellebene 5, Brauchwasserbereitung Grenzen 0.0..1.0, gespeichert 1.0. 0 = Funktion nicht aktiv  1 = Zirkulationspumpe aktiv gemäss eingestelltem Automatikprogramm Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xa5, 0x06)
@@ -2271,13 +2271,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 05-07: Stellglied Brauchwasserbereitung. Kontext: Global. commands.txt:352; input/complete.log:2673. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 79: Einstellebene 5, Brauchwasserbereitung Grenzen 0.0..1.0, gespeichert 1.0. 0 = Warmwasserbereitung über Ladepumpe  1 = Warmwasserbereitung über ULV */
+  /** 05-07: Stellglied Brauchwasserbereitung. Kontext: Global. commands.txt:352; input/complete.log:2673. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 79: Einstellebene 5, Brauchwasserbereitung Grenzen 0.0..1.0, gespeichert 1.0. 0 = Warmwasserbereitung über Ladepumpe  1 = Warmwasserbereitung über ULV */
   @id(0x06, 0x21, 0xa5, 0x07)
   model P05_07 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 05-07: Stellglied Brauchwasserbereitung. Kontext: Global. commands.txt:352; input/complete.log:2673. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=Aus, 1=Ein. STE 79: Einstellebene 5, Brauchwasserbereitung Grenzen 0.0..1.0, gespeichert 1.0. 0 = Warmwasserbereitung über Ladepumpe  1 = Warmwasserbereitung über ULV Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 05-07: Stellglied Brauchwasserbereitung. Kontext: Global. commands.txt:352; input/complete.log:2673. Namensquelle: Checkliste_Regler_Programmierung.CSV. UIN: 0=off, 1=on. STE 79: Einstellebene 5, Brauchwasserbereitung Grenzen 0.0..1.0, gespeichert 1.0. 0 = Warmwasserbereitung über Ladepumpe  1 = Warmwasserbereitung über ULV Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xa5, 0x07)
@@ -3739,13 +3739,13 @@ namespace _15 {
     wert: UIN;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE1. commands.txt:448; input/complete.log:4385. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 175: Einstellebene 11, WE 1 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
+  /** 11-05: WE Folgewechsel. Kontext: WE1. commands.txt:448; input/complete.log:4385. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 175: Einstellebene 11, WE 1 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
   @id(0x06, 0x21, 0xab, 0x07)
   model P11_05_WE1 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE1. commands.txt:448; input/complete.log:4385. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 175: Einstellebene 11, WE 1 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 11-05: WE Folgewechsel. Kontext: WE1. commands.txt:448; input/complete.log:4385. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 175: Einstellebene 11, WE 1 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xab, 0x07)
@@ -3753,13 +3753,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE2. commands.txt:456. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 181: Einstellebene 12, WE 2 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
+  /** 11-05: WE Folgewechsel. Kontext: WE2. commands.txt:456. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 181: Einstellebene 12, WE 2 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
   @id(0x06, 0x21, 0xac, 0x07)
   model P11_05_WE2 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE2. commands.txt:456. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 181: Einstellebene 12, WE 2 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 11-05: WE Folgewechsel. Kontext: WE2. commands.txt:456. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 181: Einstellebene 12, WE 2 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xac, 0x07)
@@ -3767,13 +3767,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE3. commands.txt:464. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 187: Einstellebene 13, WE 3 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
+  /** 11-05: WE Folgewechsel. Kontext: WE3. commands.txt:464. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 187: Einstellebene 13, WE 3 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
   @id(0x06, 0x21, 0xad, 0x07)
   model P11_05_WE3 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE3. commands.txt:464. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 187: Einstellebene 13, WE 3 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 11-05: WE Folgewechsel. Kontext: WE3. commands.txt:464. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 187: Einstellebene 13, WE 3 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xad, 0x07)
@@ -3781,13 +3781,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE4. commands.txt:472. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 193: Einstellebene 14, WE 4 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
+  /** 11-05: WE Folgewechsel. Kontext: WE4. commands.txt:472. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 193: Einstellebene 14, WE 4 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
   @id(0x06, 0x21, 0xae, 0x07)
   model P11_05_WE4 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE4. commands.txt:472. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 193: Einstellebene 14, WE 4 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 11-05: WE Folgewechsel. Kontext: WE4. commands.txt:472. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 193: Einstellebene 14, WE 4 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xae, 0x07)
@@ -3795,13 +3795,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE5. commands.txt:480. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 199: Einstellebene 15, WE 5 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
+  /** 11-05: WE Folgewechsel. Kontext: WE5. commands.txt:480. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 199: Einstellebene 15, WE 5 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
   @id(0x06, 0x21, 0xaf, 0x07)
   model P11_05_WE5 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE5. commands.txt:480. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 199: Einstellebene 15, WE 5 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 11-05: WE Folgewechsel. Kontext: WE5. commands.txt:480. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 199: Einstellebene 15, WE 5 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xaf, 0x07)
@@ -3809,13 +3809,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE6. commands.txt:488. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 205: Einstellebene 16, WE 6 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
+  /** 11-05: WE Folgewechsel. Kontext: WE6. commands.txt:488. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 205: Einstellebene 16, WE 6 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
   @id(0x06, 0x21, 0xb0, 0x07)
   model P11_05_WE6 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE6. commands.txt:488. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 205: Einstellebene 16, WE 6 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 11-05: WE Folgewechsel. Kontext: WE6. commands.txt:488. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 205: Einstellebene 16, WE 6 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xb0, 0x07)
@@ -3823,13 +3823,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE7. commands.txt:496. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 211: Einstellebene 17, WE 7 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
+  /** 11-05: WE Folgewechsel. Kontext: WE7. commands.txt:496. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 211: Einstellebene 17, WE 7 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
   @id(0x06, 0x21, 0xb1, 0x07)
   model P11_05_WE7 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE7. commands.txt:496. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 211: Einstellebene 17, WE 7 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 11-05: WE Folgewechsel. Kontext: WE7. commands.txt:496. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 211: Einstellebene 17, WE 7 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xb1, 0x07)
@@ -3837,13 +3837,13 @@ namespace _15 {
     wert: Schalter;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE8. commands.txt:504. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 217: Einstellebene 18, WE 8 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
+  /** 11-05: WE Folgewechsel. Kontext: WE8. commands.txt:504. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 217: Einstellebene 18, WE 8 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung */
   @id(0x06, 0x21, 0xb2, 0x07)
   model P11_05_WE8 {
     antwort: RohgrenzenAntwort<Schalter>;
   }
 
-  /** 11-05: WE Folgewechsel. Kontext: WE8. commands.txt:504. Namensquelle: STE-Katalog. UIN: 0=Aus, 1=Ein. STE 217: Einstellebene 18, WE 8 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
+  /** 11-05: WE Folgewechsel. Kontext: WE8. commands.txt:504. Namensquelle: STE-Katalog. UIN: 0=off, 1=on. STE 217: Einstellebene 18, WE 8 Kaskadenfunktionen Grenzen 0.0..1.0, gespeichert 0.0. 0 = Keine Sequenzumschaltung  1 = Sequenzumschaltung Schreibwert; derselbe Selektor wird als 06 23 an 10 verwendet. Annahme des Schreibbefehls durch den Regler nicht fuer jeden Parameter bestaetigt. */
   @write
   @zz(0x10)
   @id(0x06, 0x23, 0xb2, 0x07)
