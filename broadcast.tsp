@@ -123,20 +123,20 @@ heatPumpReturnTemperature: D2B,
 domesticHotWaterTemperature: D2B,
 Emissionstest: UCH,
 /** Always false on observed captures. */
-BWR_Aktiv: BI0,
-PumpenFreigabeSperre: BI1,
+BWR_Aktiv: onoff0,
+PumpenFreigabeSperre: onoff1,
 /** Standard label. Always false on observed captures. */
-Kessel1InBetrieb: BI2,
+Kessel1InBetrieb: onoff2,
 /** Canonical stage 1 enable field; same logical status candidate as
  * OperatingStatus_1100.systemStage1Enable. Not a measured compressor state. */
-systemStage1Enable: BI3,
+systemStage1Enable: onoff3,
 /** Standard label; Always false on observed captures.
  * Use OperatingStatus_1100.dhwLoadingStatus / OperatingStatus_1101.dhwLoadingStatus as DHW output candidates. */
-Ladepumpe: BI4,
+Ladepumpe: onoff4,
 /** Standard label; Always false on observed captures. */
-BW_Ladung: BI5,
+BW_Ladung: onoff5,
 /** Standard label; Always false on observed captures. */
-TBF_Connect: BI6,
+TBF_Connect: onoff6,
 /** Same as heatPumpReturnTemperature. */
 @unit("°C")
 heatPumpReturnTemperature2: D2B,
@@ -183,7 +183,7 @@ model ControlCommands {
 model OperatingStatus_1100 {
 outsideTemperature: Temp,
 /** Always false on observed captures. */
-Bit0: BI0,
+Bit0: onoff0,
 /** Candidate: first-stage enable, possibly TEM 24 ("Verdichter 1").
  * Matches next FA1 05 03 SettingLevel > 0 in 1252/1257 pairs across eleven logs
  * (next response within 10 s). All five exceptions are in cooltest: bit already
@@ -192,7 +192,7 @@ Bit0: BI0,
  * that K1 is energized, especially when the cooling interlock inhibits K1. */
 // Same logical status candidate as OperationalData.systemStage1Enable
 // test1: 207/207 next-FA1 pairs agree; still no physical contact measurement.
-systemStage1Enable: BI1,
+systemStage1Enable: onoff1,
 /** Candidate: second-stage enable, possibly TEM 26 ("WEZ 1-2", contact 25-26).
  * Matches next FA1 05 03 SettingLevel == 100 in 1255/1257 pairs across eleven
  * logs; one timing mismatch each in ebusd.log and cool6. Earlier five-log
@@ -204,7 +204,7 @@ systemStage1Enable: BI1,
  * measurement, not a direct M17 status, and not proof of physical TEM 26 state. */
 // test1: 207/207 next-FA1 pairs agree. Remains set before, during and after
 // the inferred 12:09-12:19 sole-WP run; cannot by itself report that run.
-stage2Enable: BI2,
+stage2Enable: onoff2,
 /** Candidate: source/heat-pump pump enable, possibly TEM 3 (source pump/fan).
  * Matches next FA1 05 03 uwp in 1250/1257 pairs. The approximately one-minute
  * run-on differs from Running's approximately 15-minute heating-pump run-on.
@@ -215,38 +215,38 @@ stage2Enable: BI2,
  * derived M17 state for software control. M3 is instead switched by K3. */
 // test1: this bit and all 2073 FA1 uwp samples stay set, including the
 // 12:33-12:45 FA1 level-0 pause. This capture cannot identify M17 current.
-sourcePumpEnable: BI3,
+sourcePumpEnable: onoff3,
 /** Always false on observed captures. */
-Bit4: BI4,
+Bit4: onoff4,
 /** Always false on observed captures. */
-Bit5: BI5,
+Bit5: onoff5,
 /** Always false on observed captures. */
-Bit6: BI6,
+Bit6: onoff6,
 /** Candidate: heating-circuit pump enable, possibly TEM 6 (not compressor run).
  * On 2026-09-27, FA1 level falls to 0 at 07:02:53 and uwp clears at 07:03:49;
  * this bit stays set through 07:16:11 and clears by 07:17:31, consistent with
  * 07-03 = 15 min. Per schematic, TEM 6 feeds M4.1/M4.2 through K11 selection.
  * Does not distinguish those pumps, prove flow, or describe M17. Compare
  * P01_20_HK1 and physical TEM 6; terminal assignment remains unmeasured. */
-heatingCircuitPumpEnable: BI7,
+heatingCircuitPumpEnable: onoff7,
 /** Candidate: DHW loading actuator/run-on status, possibly TEM 13 (M5).
  * Also compare OperatingStatus_1101.dhwLoadingStatus. In cool3, first cleared samples follow DHW
  * target reduction by about 3 min, consistent with configured run-on and
  * 80 s sampling. TEM 13 (M5) versus TEM 11 (K11 selection) remains unresolved;
  * neither actual pump current nor a safe K11/M17 state follows from this bit. */
-dhwLoadingStatus: BI0,
+dhwLoadingStatus: onoff0,
 /** Legacy name; not established as a second DHW valve or another terminal. */
-dhwLoadingStatus2: BI1,
+dhwLoadingStatus2: onoff1,
 /** New candidate: FA2 stage-active indication, NOT the physical sole-WP.
  * test1: B & 0x04 agrees with next FA2 05 03 SettingLevel == 100 in 207/207
  * pairs within 10 s (maximum separation 7.844 s). FA2 rises at 12:04 and
  * 13:33, whereas inferred sole-WP starts are about 12:09 and 14:20.
  * Physical actuator assignment remains open; not an M17 indication. */
-fa2StageActive: BI2,
-Bit11: BI3,
-Bit12: BI4,
-Bit13: BI5,
-Bit14: BI6,
+fa2StageActive: onoff2,
+Bit11: onoff3,
+Bit12: onoff4,
+Bit13: onoff5,
+Bit14: onoff6,
 }
 
 /** Temperature values; TEM selector 10 00. Individual sensor assignments remain provisional. */
@@ -277,11 +277,11 @@ b2: Byte,
 @id(0x10, 0xa, 0x11, 1)
 model OperatingStatus_1101 {
 @unit("°C") outsideTemperature: Temp,
-Flag0: BI0,
-Flag1: BI1,
-Flag2: BI2,
-Flag3: BI3,
-Flag4: BI4,
+Flag0: onoff0,
+Flag1: onoff1,
+Flag2: onoff2,
+Flag3: onoff3,
+Flag4: onoff4,
 /** Candidate: HK2 mixer-open indication, possibly TEM 15 / KT15 input Y1.
  * Joint comparison of bits 5/6 with P01_21_HK2 (+100/0/-100) matches 105/105
  * pairs in cool6/8/9/10 (max time gap 1.819 s); mostly steady +100 states.
@@ -294,31 +294,31 @@ Flag4: BI4,
 // standby open/close cycle at 12:09 (controller noon) is missed by the 80 s
 // broadcasts. An open command is not necessarily a space-heating request:
 // anti-seizure operation is a strong explanation for that standby cycle.
-Flag5: BI5,
+Flag5: onoff5,
 /** Operator-confirmed FB2 "mixer close" indication; not a valve-position
  * measurement or an electrically verified TEM 16 state. TEM 16 is unused
  * in the schematic: this bit neither directly stops K3 nor retriggers KT15.
  * A clear bit does not imply mixer-open; compare Flag5 and P01_21_HK2. */
-Mixer_Close: BI6,
+Mixer_Close: onoff6,
 /** Candidate: logical HK2 pump/activity including run-on. test1: set from
  * 14:21:04 through 15:23:44; first clear at 15:25:04, after approximately
  * 15 min of direct mixer-close readings. Physical TEM 8 is unconnected;
  * this is not M4.2 current, a confirmed terminal state, or M17 status. */
-Flag7: BI7,
+Flag7: onoff7,
 /** DHW loading/run-on candidate corresponding to OperatingStatus_1100.dhwLoadingStatus.
  * Physical TEM 13 (M5) versus TEM 11 (K11) not distinguished; not proof that
  * the air-source compressor or M17 is running. */
-dhwLoadingStatus: BI0,
-Bit1: BI1,
+dhwLoadingStatus: onoff0,
+Bit1: onoff1,
 /** Candidate corresponding to OperatingStatus_1100.fa2StageActive / FA2 stage activity.
  * test1: 205/207 next-FA2 pairs agree within 10 s; two transition samples
  * agree with the preceding FA2 state instead. No physical output proven. */
-fa2StageActive: BI2,
-Bit3: BI3,
-Bit4: BI4,
-Bit5: BI5,
-Bit6: BI6,
-Bit7: BI7,
+fa2StageActive: onoff2,
+Bit3: onoff3,
+Bit4: onoff4,
+Bit5: onoff5,
+Bit6: onoff6,
+Bit7: onoff7,
 b2: Byte,
 b3: Byte,
 b4: Byte,
@@ -364,25 +364,25 @@ timeProgram: Byte,
 @zz(BROADCAST)
 @id(0x10, 0xa, 0x10, 0x2)
 model ControllerData_1002 {
-Bit0: BI0,
-Bit1: BI1,
-Bit2: BI2,
-Bit3: BI3,
-Bit4: BI4,
-Bit5: BI5,
-Bit6: BI6,
+Bit0: onoff0,
+Bit1: onoff1,
+Bit2: onoff2,
+Bit3: onoff3,
+Bit4: onoff4,
+Bit5: onoff5,
+Bit6: onoff6,
 /** Legacy bit interpretation: 10 02 appears to contain numeric words.
  * Not a validated DHW flag; use the 11 00/11 01 candidates for comparison. */
-BWR_Aktiv: BI7,
-Bit8: BI0,
+BWR_Aktiv: onoff7,
+Bit8: onoff0,
 /** Legacy name only; no established DHW/cooling/terminal semantics. */
-BWR_Aktiv_not_Cooling: BI1,
-Bit10: BI2,
-Bit11: BI3,
-Bit12: BI4,
-Bit13: BI5,
-Bit14: BI6,
-Bit15: BI7,
+BWR_Aktiv_not_Cooling: onoff1,
+Bit10: onoff2,
+Bit11: onoff3,
+Bit12: onoff4,
+Bit13: onoff5,
+Bit14: onoff6,
+Bit15: onoff7,
 }
 
 /** Minute counter and partly unknown status data; TEM selector 11 03. */

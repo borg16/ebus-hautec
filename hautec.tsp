@@ -6,6 +6,44 @@ using Ebus.Str;
 
 namespace hautec;
 
+// Ein/Aus-Werte fuer Einzelbits; ebusd liefert "off"/"on", HA bildet sie als binary_sensor ab.
+enum Values_onoff {
+  off: 0,
+  on: 1,
+}
+
+// Bit 0 als off/on
+@values(Values_onoff)
+scalar onoff0 extends BI0;
+
+// Bit 1 als off/on
+@values(Values_onoff)
+scalar onoff1 extends BI1;
+
+// Bit 2 als off/on
+@values(Values_onoff)
+scalar onoff2 extends BI2;
+
+// Bit 3 als off/on
+@values(Values_onoff)
+scalar onoff3 extends BI3;
+
+// Bit 4 als off/on
+@values(Values_onoff)
+scalar onoff4 extends BI4;
+
+// Bit 5 als off/on
+@values(Values_onoff)
+scalar onoff5 extends BI5;
+
+// Bit 6 als off/on
+@values(Values_onoff)
+scalar onoff6 extends BI6;
+
+// Bit 7 als off/on
+@values(Values_onoff)
+scalar onoff7 extends BI7;
+
 /** Standard identification payload (07 04), shared by replies and broadcasts. */
 model IdentificationData {
   /** Device manufacturer. */
@@ -137,14 +175,14 @@ model BetriebsdatenRegler {
 
 model BetriebsdatenAutomat {
   Statusanzeige: UCH;
-  ldw: BI0;
-  gdw: BI1;
-  ws: BI2;
+  ldw: onoff0;
+  gdw: onoff1;
+  ws: onoff2;
   /** Standard burner label. On this heat-pump controller it is not an
    * independently validated compressor-current or M17 fan indication. */
-  flame: BI3;
-  valve1: BI4;
-  valve2: BI5;
+  flame: onoff3;
+  valve1: onoff4;
+  valve2: onoff5;
   /** Standard pump-status bit. For FA1 (03 -> 10), correlates with
    * Broadcast.OperatingStatus_1100.sourcePumpEnable (1250/1257 next-message pairs on 2026-10-03).
    * Candidate for source/heat-pump pump enable, possibly TEM 3; physical
@@ -152,8 +190,8 @@ model BetriebsdatenAutomat {
    * M17 additionally requires closed K1 contact 31-34, behind K4/K7 interlocks.
    * uwp alone proves neither fan voltage/current nor a direct fan command.
    * This shared model also serves FA2; the FA1 evidence does not map FA2. */
-  uwp: BI6;
-  Alarm: BI7;
+  uwp: onoff6;
+  Alarm: onoff7;
   /** FA1 reports 0/50/100 stage levels; 50% does not prove a running air-source
    * compressor (it was reported while that compressor was off during cooling).
    * 100% can persist during an inferred ground-source compressor pause in DHW.
@@ -179,7 +217,7 @@ model RaumtemperaturdatenReglerAnFeuerungsautomat {
   T_Room_target: T_Room_target;
   T_Room: T_Room;
   /** Status byte: bit 0 indicates hot-water preparation in the standard; observed as zero. */
-  hotWaterPreparationActive: BI0;
+  hotWaterPreparationActive: onoff0;
   /** Reserved payload bytes 4..9, including the final byte; observed as 00 80 00 80 FF FF. */
   @maxLength(6)
   reserved: IGN;
@@ -302,6 +340,7 @@ model DatenAenderungsabfrage {
 }
 
 /** Is the previous data still valid */
+@values(Values_onoff)
 scalar DataUnchanged extends BI7;
 
 scalar Unknown4 extends HEX;
