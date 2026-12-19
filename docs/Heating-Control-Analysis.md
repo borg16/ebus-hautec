@@ -9,7 +9,9 @@ im ~3-min-Nachlauf nach dem Ende der Abluft-WP. Sie schaltet nicht mit der
 Erdwärmepumpe. `OperatingStatus_1100.heatingCircuitPumpEnable` folgt Ausgang 6
 (M4.1/M4.2); seit 17.12.2026 schaltet die Regelung den Heizkreis zeitweise ganz
 ab. `dhwLoadingStatus` umfasst den Pumpennachlauf. `sourcePumpEnable` zeigt
-keinen eigenen Verbraucher. Details in der
+keinen eigenen Verbraucher. Nach der Auswertung 04.–18.12. läuft M4.2 im
+Mittel 5,5 h/Tag, ohne dass die Erdwärmepumpe läuft (~0,4 kWh/Tag); der
+Betreiber plant, M4.2 in dieser Zeit abzuschalten. Details in der
 [Auswertung der Pumpenschaltung](Pumpen-Leistungsmessung-2026-12-18.md).
 
 **Vor-Ort-Klärung vom 03.10.2026 zu TEM 7/8:** Der Betreiber bestätigt nach
@@ -314,7 +316,9 @@ sie ist keine gemessene Wahrheitstabelle der Firmware:
 **Messung 15.–18.12.2026:** Bei aktivem Ausgang 6 liefen während jeder
 Warmwasserladung M5 und M4.2 gemeinsam, unabhängig davon, ob die Erdwärmepumpe
 lief. Die Zeile „Nur Warmwasser → M5“ gilt danach nur bei abgeschaltetem
-Ausgang 6; dieser Fall wurde noch nicht gemessen. Siehe
+Ausgang 6; dieser Fall wurde bis 19.12.2026 noch nicht gemessen. Die Zeile
+„Warmwasser und Raumheizung gleichzeitig → M5 und M4.2“ gilt damit auch, wenn
+die Erdwärmepumpe gar nicht zuheizt (im Mittel 5,5 h/Tag). Siehe
 [Auswertung der Pumpenschaltung](Pumpen-Leistungsmessung-2026-12-18.md).
 
 Nachlauf, Sperren, Kühlbetrieb und Schutzfunktionen sind damit nicht beschrieben.

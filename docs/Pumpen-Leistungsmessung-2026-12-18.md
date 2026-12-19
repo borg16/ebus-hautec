@@ -8,6 +8,16 @@ und `OperatingStatus_1101` sowie Leistung und Sollwert der Jetline-Lüftersteuer
 Home-Assistant-Empfangszeiten (Europe/Berlin). Es wurden keine Anlagenparameter
 verändert.
 
+**Nachtrag 19.12.2026:** Die Aufzeichnung von Spannung, Strom und
+Leistungsfaktor ist beendet (26.11.–19.12.2026). Für die Pumpen genügt die
+Wirkleistung, weil sie praktisch keine Blindleistung beitragen. Die
+Phasenwirkleistung wird weiter mit ~1 s aufgezeichnet und täglich archiviert,
+seit 19.12. zusammen mit `heatingCircuitPumpEnable`, `dhwLoadingStatus` und
+`sourcePumpEnable` (rückwirkend ab 04.12.). Home Assistant bildet die Pumpen
+jetzt aus diesen Bits ab (siehe [Abbildung in Home Assistant](#abbildung-in-home-assistant)).
+Für M4.2 ergibt die Auswertung 04.–18.12. im Mittel **5,5 h/Tag Lauf ohne
+Erdwärmeverdichter** (siehe [M4.2 ohne Erdwärmeverdichter](#m42-ohne-erdwärmeverdichter)).
+
 Pumpendaten laut Typenschild (Wilo RS25/6-3P, ungeregelt, drei Stufen) und
 Einstellung laut Betreiber vom 18.12.2026:
 
@@ -111,9 +121,62 @@ bestätigt den Lüfter auf **Phase B**. Ohne Verdichter gilt
 B = Lüfterleistung + 0…2 W über den ganzen Stellbereich. Bei 100 % sind es
 22 W / ~26 var (cos φ ≈ 0,65); bei 0 % bleiben ~10 var Standby.
 
+## M4.2 ohne Erdwärmeverdichter
+
+Auswertung 04.–18.12.2026 aus dem Archiv (`dhwLoadingStatus = 1` und
+`heatingCircuitPumpEnable = 1`, Erdwärmeverdichter an Phase C > 200 W):
+
+| | Mittel je Tag | Spanne |
+|---|---|---|
+| M4.2 läuft (Warmwasserladung) | 9,3 h | 5,9–13,3 h |
+| davon ohne Erdwärmeverdichter | 5,5 h | 2,9–8,6 h |
+
+- Plausibilisiert an Phase A (10., 14. und 17.12.): In Ladezeiten ganz ohne
+  Verdichter liegt A zu 82 % bei 120–140 W (M5 + M4.2) und zu 14 % bei
+  80–100 W (Bit fällt nach dem Nachlaufende verspätet, siehe Bit-Tabelle).
+- Ladezeit ganz ohne Verdichter gab es an diesen Tagen nur 0,4 h. Die 5,5 h
+  entfallen also fast vollständig auf Speicherladung durch die Abluft-WP,
+  während M4.2 Heizwasser durch die stehende Erdwärmepumpe fördert.
+- Elektrisch sind das bei ~75 W rund **0,4 kWh/Tag**. Ob der Umlauf über M4.2
+  bei stehender Erdwärmepumpe hydraulisch etwas bewirkt (Wärmeverteilung im
+  Heizkreis), ist damit nicht beurteilt.
+- Die Zeiten beruhen auf den Broadcast-Bits und sind daher um deren Versatz
+  (bis ~70 s je Flanke) ungenau.
+
+**Vorhaben des Betreibers:** M4.2 abschalten, solange die Erdwärmepumpe nicht
+läuft. Nachweis am Zähler: Während einer Warmwasserladung ohne
+Erdwärmeverdichter sollte Phase A von ~124 auf ~49 W (10 W + M5) fallen bzw.
+mit laufender Abluft-WP um 75 W niedriger liegen; beim Start der Erdwärmepumpe
+käme dann eine zusätzliche Flanke von +75 W auf Phase A hinzu.
+
+## Abbildung in Home Assistant
+
+Stand 19.12.2026, Paket `waermepumpe_kompressoren.yaml`. Die Pumpenzustände
+sind aus den Broadcast-Bits **abgeleitet, nicht gemessen**; sie bilden die
+heutige Schaltlogik ab und laufen daher den Bits um bis zu ~70 s nach.
+
+| Pumpe | Bedingung | Leistung |
+|---|---|---|
+| M4.1 | `heatingCircuitPumpEnable = 1` und `dhwLoadingStatus = 0` | 75 W (gemessen) |
+| M4.2 | `heatingCircuitPumpEnable = 1` und `dhwLoadingStatus = 1` | 75 W (aus Summe) |
+| M5 | `dhwLoadingStatus = 1` | 37 W (gemessen) |
+| M3 | Erdwärmeverdichter läuft (Phase C > 200 W) | im Verdichtersprung enthalten |
+
+- Laufzeiten je Pumpe werden dauerhaft als Langzeitstatistik gezählt.
+- Die Energieaufteilung des Zählers ist damit: Abluft-WP, Erdwärmepumpe
+  (einschließlich M3), Lüfter M17 (eigener Sensor), Pumpen M4.1/M4.2/M5,
+  Rest ≈ 10 W Steuerelektronik. Dieselben Pumpenwerte gehen in die Grundlast
+  von Phase A ein, aus der die Leistung der Abluft-WP berechnet wird.
+- Wird die Schaltung von M4.2 geändert (siehe oben), muss die Bedingung für
+  M4.2 angepasst werden; sonst wird der Abluft-WP während der Ladung ohne
+  Erdwärmepumpe 75 W zu wenig zugerechnet.
+
 ## Offene Abgleiche
 
 1. Warmwasserladung bei `heatingCircuitPumpEnable = 0` abwarten: M5 einzeln
-   messen und prüfen, ob M4.2 dann wirklich aus bleibt.
+   messen und prüfen, ob M4.2 dann wirklich aus bleibt. Bis 19.12.2026 ~13:00
+   nicht vorgekommen: Seit 18.12. 21:05 blieb das Bit durchgehend auf 1.
 2. Den Zeitversatz der Bits mit einem ebusd-Mitschnitt (Telegrammzeiten)
    statt mit HA-Empfangszeiten bestimmen.
+3. Nach der geplanten Änderung an M4.2: Laufzeiten und Phase A mit dem
+   Zeitraum 04.–18.12. vergleichen.
