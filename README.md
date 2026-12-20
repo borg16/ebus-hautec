@@ -138,6 +138,8 @@ python3 -m unittest discover -s scripts -p test_broadcast.py
 All ebus messages are stored in VictoriaMetrics (`http://raspi:8428`). See
 [VictoriaMetrics access](docs/VictoriaMetrics-Zugriff.md) for queries, metric
 naming and interpretation notes, and `scripts/vm_query.py` for a helper.
+Telegraf feeds them from MQTT; its ebus configuration is kept in
+[telegraf/](telegraf/README.md).
 
 ## Building the ebusd CSV configuration
 
