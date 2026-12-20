@@ -53,7 +53,7 @@ einzelne Starts also `1s`–`10s` verwenden.
 | Stufenanforderung | `ebus_n1_value`, `ebus_n2_value`, `ebus_n3_value` (`Broadcast/TemperatureTargets_1003`) |
 | Verdichterstufen 1/2 | `Burner1/…Feuerungsautomat1AnRegler`, `Burner2/…`: `flame`, `settinglevel`, `boilertemperature`, `returnwatertemperature`; `Burner1/Betriebsdaten1`: `kesselsollt`, `stellgrad` |
 | Anlaufzähler | `ebus_startcounter_value` (`Remote1/StartCounterUnit1`, `Remote2/StartCounterUnit2`) |
-| Betriebsstunden | `ebus_hours_value`, `ebus_minutes_value` (`Remote*/OperatingHoursUnit*`) |
+| Betriebsstunden | `ebus_hours_value`, `ebus_minutes_value` (`Remote*/OperatingHoursUnit*`), nach `ebus_heatingid_value` trennen |
 | Raumtemperatur | `ebus_t_room_value` (`Remote*/Statusblock0*Bedienteil*`) |
 | Fehler | `ebus_errorcode_value`, `ebus_alarm_value` |
 
@@ -62,10 +62,15 @@ einzelne Starts also `1s`–`10s` verwenden.
 - **`flame`/`stellgrad` bedeuten Anforderung, nicht Verdichterlauf.** Der
   Verdichter läuft nur, wenn zusätzlich die Hausleistung um etwa 2 kW steigt
   und Vorlauf/Rücklauf reagieren.
-- **Anlaufzähler:** `StartCounterUnit*` springt alle 10 Minuten kurz auf 99
-  und zurück. Das sind Lesefehler und keine Starts; ignorieren oder
-  per `step`/Filter entfernen. Der Zähler zählt erst bei der nächsten
-  Abfrage und hinkt dem echten Start deshalb um Minuten hinterher.
+- **Anlaufzähler und Betriebsstunden:** `StartCounterUnit*` und
+  `OperatingHoursUnit*` wechseln alle 10 Minuten zwischen WE 0 und WE 1
+  (`ebus_heatingid_value` 0/1, gleicher Zeitstempel). Das frühere kurze
+  „Springen auf 99“ war der Wert des anderen Wärmeerzeugers, kein Lesefehler.
+  Nach `heatingid` trennen. WE 0 = `Burner1 flame` (K1), WE 1 = `Burner2 flame`
+  bzw. `fa2StageActive`, nicht der K2-Lauf; siehe
+  [Betriebsstunden WE 0 / WE 1](Betriebsstunden-WE0-WE1-2026-12-20.md). Die
+  Zähler werden nur alle 10 Minuten gemeldet und hinken dem echten Start
+  deshalb um Minuten hinterher.
 - **Heizkreis im Standby:** Dann bleibt `ebus_heatingcircuittargettemperature_value` auf 0. Die
   Regelung fordert beide Stufen an (Sollwert 33–34 °C, Stellgrad 100 %), der
   Verdichter läuft aber nicht. Beobachtet am 11.10.2026: Mit Uhrenprogramm 1
