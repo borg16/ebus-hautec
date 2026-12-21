@@ -94,19 +94,20 @@ flowchart LR
 
 ### KT15: zwei Voraussetzungen für den Solezweig
 
-KT15 ist ein ABB CT-MFE. Laut dokumentierter Betreiberablesung ist eine
-Ausschaltverzögerung von **1000 s = 16 min 40 s** eingestellt.
+KT15 ist ein ABB CT-MFE. Eingestellt war eine Ausschaltverzögerung von
+**600 s = 10 min**, seit 21.12.2026 etwa **20 min** (siehe [WP2-Takten-KT15](WP2-Takten-KT15-2026-12-20.md#kt15-einstellung)).
+Die früher dokumentierte Ablesung von 1000 s war eine Fehlablesung.
 
 Bei vorhandener Versorgung zieht es mit aktivem Y1 sofort an. Nach Wegfall von
 Y1 bleibt der Arbeitskontakt für die eingestellte Zeit geschlossen. Ein neues
 Y1-Signal setzt den Ablauf zurück; erst der nächste Signalwegfall startet erneut
 die volle Verzögerung. Ohne Versorgung besteht diese Haltefunktion nicht.
 Quelle für die Zeitfunktion: [ABB-Datenblatt, Seite 2](https://library.e.abb.com/public/10c49196c23c80a0c12575f400340e36/2CDC111032D0201.pdf).
-Der konkrete Einstellwert stammt aus der Betreiberablesung, nicht aus dem Datenblatt.
+Der konkrete Einstellwert stammt aus Foto und Messung, nicht aus dem Datenblatt.
 
 Im Anlagenplan fällt mit TEM 26 außerdem die Einspeisung des KT15-Kontakts weg.
 Somit kann die WEZ-Freigabe K3 sofort abschalten, auch wenn der letzte Auf-Impuls
-weniger als 1000 s zurückliegt. Die Zeit ist **keine garantierte Mindestlaufzeit**.
+weniger als die eingestellte Zeit zurückliegt. Die Zeit ist **keine garantierte Mindestlaufzeit**.
 Bei dauerndem Auf-Befehl bleibt der Kontakt geschlossen; bei Auf-Impulsen mit
 kürzeren Pausen kann KT15 die Impulsfolge in eine anhaltende Ansteuerung umsetzen.
 

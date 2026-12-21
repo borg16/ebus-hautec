@@ -149,6 +149,12 @@ abweichende Zuordnung des Leistungssprungs. Der Bus bestätigt die Spannung an
 KT15 nicht. Die frühere 1000-s-Ablesung bleibt dokumentiert, ist mit diesem
 Lauf aber nicht widerspruchsfrei erklärt.
 
+**Nachtrag 21.12.2026:** Geklärt. KT15 stand auf 600 s (Funktion OFF-delay,
+Bereich „10m“, Wert 10, laut Foto von 2018); die 1000 s waren eine
+Fehlablesung. Mit
+dem Ende von Auf um 12:09:31 ergibt sich das Laufende gegen 12:19:31, wie
+beschrieben. Siehe [WP2-Takten-KT15](WP2-Takten-KT15-2026-12-20.md#kt15-einstellung).
+
 ### Warmwasserende und anschließendes Warten
 
 Der Speicher erreicht um 12:33–12:34 etwa 47 °C; TWV steigt zuvor bis etwa
@@ -277,7 +283,8 @@ mit deaktiviertem HK2-Kreis-Typ wurde nicht durchgeführt.
    bei einem natürlichen Mittagslauf TEM 26, Y1, KT15 15–18 und K3 zeitgleich
    aufzeichnen. Damit lässt sich zwischen etwa 600 s, 1000 s und einem früheren
    Wegfall der Versorgung unterscheiden. Die aus dem Bus abgeleitete
-   WEZ-Freigabe ersetzt diese Messung nicht.
+   WEZ-Freigabe ersetzt diese Messung nicht. *Erledigt am 21.12.2026: etwa
+   600 s, siehe den Nachtrag oben.*
 3. **Warmwasser-Umschaltung:** TEM 11/K11 und TEM 13/M5 beim Ende einer
    Warmwasserladung getrennt erfassen. Ein gemeinsamer DHW-Broadcast kann
    beide Funktionen bisher nicht unterscheiden.

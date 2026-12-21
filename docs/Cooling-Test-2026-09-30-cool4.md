@@ -122,7 +122,9 @@ bestimmten elektrischen Ausgangszustand.
 Nach dem dokumentierten Schaltplan führt TEM 15 zu KT15-Y1, TEM 26 versorgt
 KT15-A1; KT15 schaltet K3. Bei tatsächlich anliegenden wiederholten Auf-Impulsen
 und dauerhafter Versorgung wäre die vom Betreiber abgelesene Rückfallzeit
-von 1000 s wesentlich länger als die beobachteten Pausen. Das ABB-Datenblatt
+von 1000 s wesentlich länger als die beobachteten Pausen. Die 1000 s waren
+eine Fehlablesung; eingestellt waren 600 s (siehe [WP2-Takten-KT15](WP2-Takten-KT15-2026-12-20.md#kt15-einstellung)). Auch das ist
+deutlich länger als die beobachteten Pausen. Das ABB-Datenblatt
 beschreibt für diese Funktion die nötige kontinuierliche Versorgung und
 das Rücksetzen der Zeit durch erneutes Schließen des Steuereingangs.
 [ABB CT-MFE, Seite 2](https://library.e.abb.com/public/10c49196c23c80a0c12575f400340e36/2CDC111032D0201.pdf)

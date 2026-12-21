@@ -199,7 +199,8 @@ systemStage1Enable: onoff1,
  * comparison was 376/376. See heating-output/stage-candidates.csv.
  * Per schematic, TEM 26 supplies KT15 and its contact feed; HK2+ / TEM 15
  * controls Y1. KT15 then switches K3 and, through K3, source pump M3.
- * Loss of TEM 26 can stop K3 before the 1000 s off-delay expires.
+ * Loss of TEM 26 can stop K3 before the KT15 off-delay expires (600 s until
+ * 2026-12-21, about 20 min since; docs/WP2-Takten-KT15-2026-12-20.md).
  * Remains set during the inferred DHW cooling pause in cool3: not a K3/current
  * measurement, not a direct M17 status, and not proof of physical TEM 26 state. */
 // test1: 207/207 next-FA1 pairs agree. Remains set before, during and after
@@ -287,8 +288,8 @@ Flag4: onoff4,
  * pairs in cool6/8/9/10 (max time gap 1.819 s); mostly steady +100 states.
  * In pulsed cool4/5, 11/34 pairs disagree at gaps up to 6.649 s; timing is a
  * possible explanation, not proven. See heating-output/mixer-candidates.csv.
- * No physical mixer is documented: KT15 holds K3 with a 1000 s off-delay
- * only while supplied by TEM 26. This is not a K3 or M17 running indication. */
+ * No physical mixer is documented: KT15 holds K3 with its off-delay (600 s
+ * until 2026-12-21, about 20 min since) only while supplied by TEM 26. This is not a K3 or M17 running indication. */
 // test1: nearest direct comparisons within 10 s match 178/191; short pulses
 // produce 13 disagreements even at about 1.7 s separation. An entire
 // standby open/close cycle at 12:09 (controller noon) is missed by the 80 s

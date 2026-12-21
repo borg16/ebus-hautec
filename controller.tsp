@@ -785,8 +785,9 @@ namespace _15 {
   // Observed HK2 mixer command: +100 = open, 0 = no command, -100 = close.
   // Compare OperatingStatus_1101.Flag5 / Mixer_Close: 105/105 close-time pairs match in
   // cool6/8/9/10; pulsed cool4/5 have 11/34 mismatches at larger time gaps.
-  // TEM 15 drives KT15 Y1, not a mixer motor. K3 follows KT15's 1000 s
-  // off-delay only while TEM 26 supplies it; TEM 16 is unused in the plan.
+  // TEM 15 drives KT15 Y1, not a mixer motor. K3 follows KT15's off-delay
+  // (600 s until 2026-12-21, about 20 min since) only while TEM 26
+  // supplies it; TEM 16 is unused in the plan.
   // Not valve position, compressor current or M17 state. See
   // docs/Heating-Terminal-Analysis-2026-10-03.md; physical output unverified.
   /** 01-21: TEM 01-21; Bezeichnung nicht im STE-Katalog. Kontext: HK2. commands.txt:161. Namensquelle: unbekannt. SCH plus ein Byte Padding; kein vorzeichenbehaftetes 16-Bit-Wort.  */

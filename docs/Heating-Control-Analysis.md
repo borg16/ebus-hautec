@@ -66,9 +66,12 @@ die TEM-Reglerfunktionen HK1/HK2 und die Bediengeräte FB1/FB2 sind zu untersche
 - **Vom Betreiber beobachtet:** Nach Ende der Warmwasserbereitung und Übernahme
   der Raumheizung durch die Abluft-Wärmepumpe wechselte **01-21 HK2 von 0 % auf
   −100 %**.
-- **Vom Betreiber am Gerät abgelesen:** KT15 ist ein ABB CT-MFE mit
-  Ausschaltverzögerung von **1000 s (16 min 40 s)** für den Steuereingang Y1.
-  Die Versorgung an A1/A2 muss während des Zeitablaufs bestehen bleiben.
+- **KT15** ist ein ABB CT-MFE mit Ausschaltverzögerung (OFF-delay) für den
+  Steuereingang Y1. Eingestellt waren **10 min = 600 s** (Zeitbereich „10m“,
+  Wert 10, laut Foto von 2018 mit intaktem Lack und Messung im Dezember 2026);
+  seit 21.12.2026 etwa **20 min**. Die Angabe 1000 s vom September 2026 war
+  eine Fehlablesung. Die Versorgung an A1/A2 muss während des Zeitablaufs
+  bestehen bleiben. Siehe [WP2-Takten-KT15](WP2-Takten-KT15-2026-12-20.md#kt15-einstellung).
 - **Vom Betreiber synchron bestätigt (26.09.2026):** Bit 6 in Broadcast
   `10 0A / 11 01` entspricht der Anzeige „Mischventil Heizkreis zu“ auf FB2
   (`OperatingStatus_1101.Mixer_Close`, zuvor `Flag6`).
@@ -133,7 +136,7 @@ den historischen Anlagenstand nicht belegt. Der genaue Algorithmus bleibt offen.
 | [Legende 1](input/schaltplan_legende1.jpg) | Motoren, Schütze und Hilfsrelais |
 | [Legende 2](input/schaltplan_legende2.jpg) | Heizstab, Ventile und Schalter |
 | [Controllerfoto](input/tem_se_6000_wpc.png) | Anschlussbeschriftungen |
-| [KT15-Foto](../input/kt15.jpg) und Betreiberangabe zur Einstellung | ABB CT-MFE; Y1; Ausschaltverzögerung 1000 s |
+| [KT15-Foto](../input/kt15.jpg) und Betreiberangabe zur Einstellung | ABB CT-MFE; Y1; Ausschaltverzögerung 600 s (10 min), seit 21.12.2026 etwa 20 min; die frühere Angabe 1000 s war eine Fehlablesung |
 | [STE-Parameterkatalog](../ste-output/Parameter.md) | Tatsächliche Einstellungen vor der Kühlnachrüstung sowie Parametertexte |
 | [Sitzungsvergleich](Session-Comparison.md) | Historische Mitschnittwerte, insbesondere 07-05 = 0/3 |
 | Betreiberangaben im Gespräch vom 25.09.2026 | Aktuelle Einstellung 2/0, Warmwasserproblem mit 0/3 und Änderung von 01-21 HK2 |
@@ -207,27 +210,29 @@ KT15, Kontakt 15–18    ──> K3, Spule
 ```
 
 Die Kontaktnummern 15–18 am Relais sind nicht mit den TEM-Klemmen zu verwechseln.
-KT15 ist laut Foto ein **ABB CT-MFE**. Der Betreiber hat am Gerät eine
-**Ausschaltverzögerung von 1000 s (16 min 40 s)** abgelesen. Der Steuereingang
-heißt **Y1**; die frühere Bezeichnung B1 war falsch.
+KT15 ist laut Foto ein **ABB CT-MFE**. Eingestellt war eine
+**Ausschaltverzögerung von 600 s (10 min)**, seit 21.12.2026 etwa **20 min**
+(siehe [WP2-Takten-KT15](WP2-Takten-KT15-2026-12-20.md#kt15-einstellung)). Die im September 2026 genannten 1000 s waren eine
+Fehlablesung. Der Steuereingang heißt **Y1**; die frühere Bezeichnung B1 war
+falsch. In der Tabelle steht *t* für die eingestellte Zeit.
 
 Bei vorhandener Versorgung an A1/A2 gilt laut ABB-Funktionsbeschreibung:
 
 | Ereignis | Reaktion von KT15 |
 |---|---|
 | Steuersignal an Y1 wird aktiv | Relais zieht sofort an; Kontakt 15–18 schließt |
-| Steuersignal an Y1 fällt weg | Die Ausschaltverzögerung von 1000 s beginnt; Kontakt bleibt geschlossen |
-| Y1 wird vor Ablauf erneut aktiv | Zeitablauf wird zurückgesetzt; Kontakt bleibt geschlossen. Erst der nächste Signalwegfall startet die vollen 1000 s erneut |
-| 1000 s ohne erneutes Steuersignal sind abgelaufen | Relais fällt ab; Kontakt 15–18 öffnet |
+| Steuersignal an Y1 fällt weg | Die Ausschaltverzögerung *t* beginnt; Kontakt bleibt geschlossen |
+| Y1 wird vor Ablauf erneut aktiv | Zeitablauf wird zurückgesetzt; Kontakt bleibt geschlossen. Erst der nächste Signalwegfall startet die volle Zeit *t* erneut |
+| *t* ohne erneutes Steuersignal ist abgelaufen | Relais fällt ab; Kontakt 15–18 öffnet |
 | Versorgung an A1/A2 fällt weg | Relais fällt ohne die eingestellte Verzögerung ab; Zeitablauf wird zurückgesetzt |
 
 Damit können Auf-Impulse des HK2-Ausgangs über KT15 eine anhaltende
-Schützansteuerung erzeugen, sofern die Impulspausen kürzer als 1000 s sind
+Schützansteuerung erzeugen, sofern die Impulspausen kürzer als *t* sind
 und TEM 26 die Versorgung aufrechterhält. Dies erklärt eine mögliche Nutzung
 der Mischerregelung ohne Mischermotor; die tatsächliche Impulsfolge wurde
 noch nicht aufgezeichnet.
 
-Die 1000 s sind **keine garantierte Mindestlaufzeit des Verdichters**: Die
+Die Zeit *t* ist **keine garantierte Mindestlaufzeit des Verdichters**: Die
 Verzögerung beginnt mit dem Wegfall von Y1, und die Versorgung über TEM 26
 kann sie jederzeit beenden. Auch andere Freigaben und Schutzkontakte sind
 für den tatsächlichen Verdichterlauf maßgeblich. Ausgang 15 allein beweist
@@ -407,7 +412,7 @@ Es handelt sich um einen Stellbefehl, nicht um eine gemessene Ventilposition.
 eine Verringerung der zusätzlichen Wärmezufuhr. Das passt zur Verwendung des
 Auf-Ausgangs für KT15/K3. −100 % schaltet jedoch nicht unmittelbar über den
 unbeschalteten Ausgang 16 einen Verdichter aus. Bleiben weitere Auf-Impulse
-aus, öffnet KT15 nach 1000 s ab dem letzten Wegfall des Y1-Signals, sofern
+aus, öffnet KT15 nach der eingestellten Zeit ab dem letzten Wegfall des Y1-Signals, sofern
 die Versorgung bestehen bleibt. Fällt die Versorgung vorher weg, öffnet es
 bereits dann. Der zeitliche Zusammenhang
 zwischen Auf-Befehl, Versorgung von KT15, dessen Kontakt und dem tatsächlichen
